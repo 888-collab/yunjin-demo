@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="锦承南京云锦非遗数字展馆，以锦史、锦艺、锦藏、锦承与价值五个部分呈现云锦历史、织造技艺、艺术藏品、当代传承与东方美学。">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<title>锦承 — 南京云锦非遗数字展馆</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:222 20% 6%;--bg-2:220 18% 9%;--bg-3:220 15% 12%;--ink:42 34% 95%;--ink-dim:42 7% 70%;
+  --gold:44 62% 56%;--gold-bright:46 72% 69%;--cinnabar:4 64% 42%;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;--en:"Cinzel",Georgia,serif;
+  --sans:"Microsoft YaHei","PingFang SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);--content:1360px;--section-space:clamp(5.5rem,9vw,9rem);
+  --title-weight:600;--title-leading:1.35;--reading-width:62ch;
+  --line:1px solid hsl(var(--ink)/.12);--gold-line:1px solid hsl(var(--gold)/.32);
+  --surface-glow:radial-gradient(circle at 75% 20%,hsl(42 38% 18%/.2),transparent 38%);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{font-family:var(--sans);background:hsl(var(--bg));color:hsl(var(--ink));line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.menu-open,body.dialog-open{overflow:hidden}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{overflow:hidden;overscroll-behavior:contain}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+button{color:inherit}
+img{display:block;max-width:100%}
+img.is-missing{object-fit:cover;background:var(--bg-3)}
+::selection{background:hsl(var(--gold));color:hsl(var(--bg))}
+:focus-visible{outline:2px solid hsl(var(--gold-bright));outline-offset:5px}
+.skip-link{position:fixed;top:-80px;left:20px;z-index:2000;background:hsl(var(--gold));color:hsl(var(--bg));padding:.65rem 1rem;transition:top .2s}
+.skip-link:focus{top:16px}
+.container{width:min(var(--content),88vw);margin-inline:auto}
+.navbar{position:fixed;inset:0 0 auto;z-index:1000;padding:1.15rem 4vw;display:flex;justify-content:space-between;align-items:center;border-bottom:var(--line);background:hsl(var(--bg)/.68);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:padding .45s var(--ease),background .45s}
+.navbar.scrolled{padding:.75rem 4vw;background:hsl(var(--bg)/.94);border-bottom:var(--gold-line)}
+.brand{display:flex;align-items:center;gap:.85rem;flex:none}
+.brand-seal{width:32px;height:32px;border:1px solid hsl(var(--gold));display:grid;place-items:center;font-family:var(--serif);font-size:.9rem;font-weight:700;color:hsl(var(--gold));position:relative}
+.brand-seal::after{content:"";position:absolute;inset:2px;border:1px solid hsl(var(--cinnabar))}
+.brand-title{font-family:var(--serif);font-size:1.35rem;font-weight:700;letter-spacing:.22em;line-height:1.25}
+.brand-sub{font-family:var(--en);font-size:.58rem;letter-spacing:.25em;color:hsl(var(--gold));display:block;margin-top:2px}
+.nav-links{display:flex;gap:clamp(1.4rem,2.4vw,2.8rem);list-style:none}
+.nav-links a{font-size:.86rem;letter-spacing:.15em;color:hsl(var(--ink-dim));position:relative;padding:.45rem 0;transition:color .3s}
+.nav-links a:hover,.nav-links a.active{color:hsl(var(--ink))}
+.nav-links a::after{content:"";position:absolute;bottom:0;left:50%;width:0;height:1px;background:hsl(var(--gold));transform:translateX(-50%);transition:width .35s}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:1rem}
+.btn-guide{background:transparent;border:var(--gold-line);color:hsl(var(--gold));padding:.48rem 1rem;font-size:.76rem;letter-spacing:.12em;display:flex;align-items:center;gap:.5rem;transition:all .4s var(--ease);white-space:nowrap}
+.btn-guide:hover{background:hsl(var(--gold));color:hsl(var(--bg))}
+.dot-pulse{width:6px;height:6px;background:hsl(var(--cinnabar));border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 hsl(var(--cinnabar)/.7)}70%{box-shadow:0 0 0 6px hsl(var(--cinnabar)/0)}100%{box-shadow:0 0 0 0 hsl(var(--cinnabar)/0)}}
+.nav-mobile-guide{display:none}
+.menu-toggle{display:none;position:relative;width:40px;height:40px;border:var(--line);background:transparent;cursor:pointer;place-items:center}
+.menu-toggle span,.menu-toggle::before,.menu-toggle::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:1px;background:hsl(var(--ink));transition:transform .3s var(--ease),opacity .25s}
+.menu-toggle span{transform:translate(-50%,-50%)}
+.menu-toggle::before{transform:translate(-50%,calc(-50% - 6px))}
+.menu-toggle::after{transform:translate(-50%,calc(-50% + 6px))}
+.menu-toggle[aria-expanded="true"] span{opacity:0;transform:translate(-50%,-50%) scaleX(0)}
+.menu-toggle[aria-expanded="true"]::before{transform:translate(-50%,-50%) rotate(45deg)}
+.menu-toggle[aria-expanded="true"]::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.hero{--mx:-600px;--my:-600px;position:relative;min-height:100svh;width:100%;display:flex;align-items:center;padding:clamp(96px,12vh,130px) 6vw clamp(72px,9vh,104px);overflow:hidden;background:radial-gradient(circle at 72% 38%,hsl(37 34% 16%),hsl(var(--bg)) 62%);isolation:isolate}
+.hero-loom{position:absolute;inset:0;opacity:.32;pointer-events:none;background-image:radial-gradient(circle,hsl(var(--gold)/.12) 0 .7px,transparent .9px),radial-gradient(circle,hsl(var(--gold)/.07) 0 .7px,transparent .9px);background-position:0 0,4px 4px;background-size:8px 8px;-webkit-mask-image:linear-gradient(90deg,#000,transparent 58%);mask-image:linear-gradient(90deg,#000,transparent 58%)}
+.hero-hidden{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .6s ease;-webkit-mask-image:radial-gradient(circle 260px at var(--mx) var(--my),#000 0%,rgb(0 0 0/.6) 55%,transparent 78%);mask-image:radial-gradient(circle 260px at var(--mx) var(--my),#000 0%,rgb(0 0 0/.6) 55%,transparent 78%);background-color:hsl(var(--gold)/.035);background-image:radial-gradient(circle,hsl(var(--gold)/.25) 0 .8px,transparent 1px);background-size:12px 12px}
+.hero.is-lit .hero-hidden{opacity:1}
+.egg{position:absolute;font-family:var(--serif);color:hsl(var(--gold));letter-spacing:.35em;font-size:.95rem;text-shadow:0 0 12px hsl(var(--gold)/.6);white-space:nowrap;user-select:none}
+.egg small{display:block;font-family:var(--en);font-size:.62rem;letter-spacing:.2em;color:hsl(var(--ink)/.75);margin-top:4px}
+.egg-1{top:20%;left:12%}.egg-2{top:24%;left:42%}.egg-3{top:55%;left:46%}.egg-4{bottom:18%;left:36%}.egg-5{top:16%;right:8%}
+.coord{position:absolute;font-family:var(--en);font-size:.68rem;letter-spacing:.24em;color:hsl(var(--gold)/.85);white-space:nowrap;user-select:none}
+.coord-1{top:38%;left:8%}.coord-2{bottom:32%;right:10%}
+.hero-artwork{position:absolute;right:6vw;top:50%;transform:translateY(-48%) perspective(1100px) rotateX(var(--gilt-rx,0deg)) rotateY(var(--gilt-ry,0deg));width:min(42vw,570px);aspect-ratio:4/5;padding:12px;background:linear-gradient(145deg,hsl(var(--gold)/.16),hsl(var(--bg)/.94));outline:1px solid hsl(var(--gold)/.28);outline-offset:0;z-index:3;transition:outline-color .5s,background .5s}
+.hero-artwork::before{content:"";position:absolute;inset:22px -22px -22px 22px;border:1px solid hsl(var(--gold)/.12);z-index:-1;transition:transform .6s var(--ease),border-color .6s}
+.hero-artwork:hover{outline-color:hsl(var(--gold)/.8);background:linear-gradient(145deg,hsl(var(--gold)/.2),hsl(var(--bg)/.96))}
+.hero-artwork:hover::before{transform:translate(-6px,6px);border-color:hsl(var(--gold)/.24)}
+.hero-artwork-inner{width:100%;height:100%;position:relative;overflow:hidden;background:hsl(var(--bg-2))}
+.hero-photo{width:100%;height:100%;object-fit:cover;filter:saturate(.72) brightness(.68) contrast(1.08);transition:transform 1.2s var(--ease),filter .8s}
+.hero-artwork:hover .hero-photo{transform:scale(1.045);filter:saturate(.9) brightness(.78) contrast(1.05)}
+.hero-artwork-inner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,hsl(var(--bg)/.72));pointer-events:none}
+.gold-sweep{position:absolute;inset:-30% -60%;z-index:2;background:linear-gradient(105deg,transparent 38%,hsl(var(--gold)/.02) 46%,hsl(var(--gold-bright)/.2) 50%,hsl(var(--gold)/.02) 54%,transparent 62%);transform:translateX(-45%);animation:sheen 8s var(--ease) infinite;pointer-events:none;transition:opacity .6s ease}
+.hero-artwork.is-gilt .gold-sweep{opacity:0}
+@keyframes sheen{0%,68%{transform:translateX(-45%)}88%,100%{transform:translateX(45%)}}
+.artifact-meta{position:absolute;bottom:20px;left:20px;right:20px;z-index:3;display:flex;justify-content:space-between;gap:1rem;font-size:.7rem;letter-spacing:.12em;color:hsl(var(--ink-dim));border-top:1px solid hsl(var(--gold)/.3);background:hsl(var(--bg)/.75);backdrop-filter:blur(6px);padding:10px 14px}
+.hero-content{position:relative;z-index:5;max-width:600px}
+.hero-kicker{display:inline-flex;align-items:center;gap:.75rem;font-size:.76rem;letter-spacing:.26em;color:hsl(var(--gold));margin-bottom:1.3rem;text-transform:uppercase}
+.hero-kicker::before{content:"";width:32px;height:1px;background:hsl(var(--gold))}
+.hero-title{font-family:var(--serif);font-size:clamp(3rem,5.2vw,5rem);font-weight:700;line-height:1.18;letter-spacing:.1em;margin-bottom:1.5rem;text-wrap:balance}
+.hero-title span{display:block;font-size:clamp(1.05rem,1.6vw,1.35rem);font-weight:400;color:hsl(var(--ink-dim));letter-spacing:.2em;margin-top:.9rem}
+.hero-desc{font-size:.95rem;color:hsl(var(--ink-dim));max-width:32rem;margin-bottom:2.2rem;line-height:1.95;text-wrap:pretty}
+.hero-cta{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.btn-gold,.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:.9rem;min-height:46px;padding:.9rem 2rem;font-size:.86rem;letter-spacing:.12em;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease)}
+.btn-gold{background:hsl(var(--gold-bright));color:hsl(222 25% 8%);font-weight:600}
+.btn-gold:hover{background:hsl(45 78% 74%);transform:translateY(-2px)}
+.btn-outline{border:1px solid hsl(var(--ink)/.3)}
+.btn-outline:hover{border-color:hsl(var(--gold));color:hsl(var(--gold-bright));background:hsl(var(--gold)/.04)}
+.egg-hint{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.5rem;font-size:.73rem;color:hsl(var(--gold)/.82);letter-spacing:.12em}
+.hint-touch{display:none}
+@media (hover:none){.hint-pointer{display:none}.hint-touch{display:inline}}
+.scroll-indicator{position:absolute;bottom:1.6rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.45rem;font-family:var(--en);font-size:.62rem;letter-spacing:.28em;color:hsl(var(--ink-dim));z-index:4}
+.scroll-line{width:1px;height:34px;background:linear-gradient(to bottom,hsl(var(--gold)),transparent);animation:drop 2s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.narrative-index{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:var(--line);background:hsl(var(--bg-2))}
+.narrative-link{position:relative;padding:2.1rem clamp(1.2rem,3vw,3rem);border-right:var(--line);transition:background .35s,color .35s}
+.narrative-link::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:hsl(var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.narrative-link:hover{background:hsl(var(--gold)/.055)}
+.narrative-link:hover::after{transform:scaleX(1)}
+.narrative-link:last-child{border-right:0}
+.narrative-link .en{display:block;font-family:var(--en);font-size:.62rem;letter-spacing:.18em;color:hsl(var(--gold));margin-bottom:.65rem}
+.narrative-link strong{font-family:var(--serif);font-size:1.25rem;letter-spacing:.18em;margin-right:.8rem}
+.narrative-link span:last-child{font-size:.78rem;color:hsl(var(--ink-dim));letter-spacing:.08em}
+.chapter{position:relative;padding:var(--section-space) 0;scroll-margin-top:70px}
+.chapter-alt{background:hsl(var(--bg-2));border-block:var(--line)}
+.section-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3rem;align-items:end;margin-bottom:clamp(2.8rem,5vw,4.6rem)}
+.section-title{font-family:var(--serif);font-size:clamp(2.15rem,3.8vw,3.65rem);line-height:var(--title-leading);letter-spacing:.055em;font-weight:var(--title-weight);text-wrap:balance}
+.section-title .phrase{white-space:nowrap}
+.section-intro{max-width:var(--reading-width);color:hsl(var(--ink-dim));font-size:.92rem;line-height:2;margin-top:1.2rem;text-wrap:pretty}
+.chapter-no{font-family:var(--en);font-size:clamp(4rem,8vw,7rem);line-height:.8;color:transparent;-webkit-text-stroke:1px hsl(var(--gold)/.24);letter-spacing:-.04em}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.is-visible{opacity:1;transform:none}
+.history-section{background:radial-gradient(circle at 12% 35%,hsl(var(--cinnabar)/.06),transparent 32%)}
+.history-layout{display:grid;grid-template-columns:minmax(260px,.75fr) minmax(0,1.35fr);gap:clamp(3rem,8vw,8rem)}
+.history-statement{align-self:start;position:sticky;top:130px}
+.history-statement .large{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.8rem);line-height:1.65;letter-spacing:.08em;font-weight:400}
+.history-statement .large em{font-style:normal;color:hsl(var(--gold))}
+.history-statement>p{color:hsl(var(--ink-dim));font-size:.9rem;margin-top:1.5rem;max-width:390px}
+.history-stats{display:grid;grid-template-columns:repeat(2,1fr);margin-top:2.5rem;border-top:var(--gold-line)}
+.history-stat{padding:1.4rem 0;border-bottom:var(--line)}
+.history-stat:nth-child(odd){border-right:var(--line)}
+.history-stat:nth-child(even){padding-left:1.5rem}
+.history-stat strong{display:block;font-family:var(--en);font-size:1.8rem;color:hsl(var(--gold));font-weight:400;line-height:1.2}
+.history-stat span{font-size:.72rem;color:hsl(var(--ink-dim));letter-spacing:.12em}
+.history-timeline{list-style:none;position:relative}
+.history-timeline::before{content:"";position:absolute;left:105px;top:14px;bottom:14px;width:1px;background:linear-gradient(hsl(var(--gold)/.65),hsl(var(--gold)/.08))}
+.history-event{display:grid;grid-template-columns:82px 24px 1fr;gap:1rem;padding-bottom:3.2rem;position:relative}
+.history-event:last-child{padding-bottom:0}
+.history-time{font-family:var(--en);font-size:.78rem;color:hsl(var(--gold));letter-spacing:.08em;padding-top:.2rem;text-align:right}
+.history-dot{width:7px;height:7px;border:1px solid hsl(var(--gold));background:hsl(var(--bg));transform:rotate(45deg);margin:.55rem auto 0;position:relative;z-index:1}
+.history-event:first-child .history-dot{background:hsl(var(--gold));box-shadow:0 0 18px hsl(var(--gold)/.35)}
+.history-event h3{font-family:var(--serif);font-size:1.22rem;letter-spacing:.1em;font-weight:600;margin-bottom:.55rem}
+.history-event p{font-size:.86rem;color:hsl(var(--ink-dim));line-height:1.9;max-width:550px}
+.craft-switch{display:inline-flex;border:var(--line);margin-bottom:2rem;padding:4px;background:hsl(var(--bg)/.5)}
+.craft-tab{border:0;background:transparent;min-height:42px;padding:.7rem 1.5rem;font-size:.82rem;letter-spacing:.1em;color:hsl(var(--ink-dim));cursor:pointer;transition:background .3s,color .3s}
+.craft-tab[aria-selected="true"]{background:hsl(var(--gold-bright));color:hsl(222 25% 8%)}
+.craft-exhibit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(340px,.8fr);border:var(--gold-line);background:hsl(var(--bg-2)/.82)}
+.craft-visual{position:relative;min-height:600px;overflow:hidden;border-right:var(--gold-line);background:hsl(var(--bg))}
+.craft-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.7) brightness(.62) contrast(1.08);transition:opacity .35s,transform 1.1s var(--ease)}
+.craft-visual[data-mode="zhuanghua"] .craft-photo{filter:saturate(.86) brightness(.62) contrast(1.08)}
+.craft-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,hsl(var(--bg)/.18),transparent 45%,hsl(var(--bg)/.9));pointer-events:none}
+.craft-grid{position:absolute;inset:0;z-index:1;background-image:radial-gradient(circle,hsl(var(--gold)/.13) 0 .7px,transparent 1px);background-size:10px 10px;opacity:.45;pointer-events:none}
+.craft-visual-top{position:absolute;top:24px;left:26px;right:26px;z-index:3;display:flex;justify-content:space-between;gap:1rem;font-family:var(--en);font-size:.62rem;letter-spacing:.2em;color:hsl(var(--gold))}
+.craft-focus{position:absolute;z-index:4;left:72%;top:25%;transform:translate(-50%,-50%);transition:left .8s var(--ease),top .8s var(--ease);pointer-events:none}
+.craft-focus::before{content:"";display:block;width:44px;height:44px;border:1px solid hsl(var(--gold));border-radius:50%;box-shadow:0 0 0 10px hsl(var(--gold)/.08),0 0 35px hsl(var(--gold)/.25);animation:focusPulse 2.4s infinite}
+.craft-focus span{position:absolute;left:54px;top:6px;white-space:nowrap;font-size:.7rem;letter-spacing:.14em;color:hsl(var(--gold-bright));border:var(--gold-line);background:hsl(var(--bg)/.82);backdrop-filter:blur(6px);padding:.22rem .65rem}
+.craft-focus.label-left span{left:auto;right:54px;text-align:right}
+@keyframes focusPulse{50%{box-shadow:0 0 0 18px hsl(var(--gold)/0),0 0 45px hsl(var(--gold)/.35)}}
+.craft-shuttle{position:absolute;z-index:3;left:12%;right:12%;bottom:26%;height:2px;background:linear-gradient(90deg,transparent,hsl(var(--gold-bright)),transparent);opacity:0;transform:translateX(-35%)}
+.craft-visual.is-weaving .craft-shuttle{animation:shuttle .85s var(--ease)}
+@keyframes shuttle{0%{opacity:0;transform:translateX(-35%)}25%{opacity:1}100%{opacity:0;transform:translateX(35%)}}
+.craft-visual-caption{position:absolute;z-index:3;left:28px;right:28px;bottom:26px;display:flex;justify-content:space-between;align-items:end;gap:1rem}
+.craft-visual-caption strong{font-family:var(--serif);font-size:1.25rem;font-weight:400;letter-spacing:.14em}
+.craft-visual-caption span{font-family:var(--en);font-size:.62rem;letter-spacing:.16em;color:hsl(var(--ink-dim));text-align:right}
+.craft-panel{padding:clamp(2rem,4vw,3.5rem);display:flex;flex-direction:column;min-width:0}
+.craft-step-no{font-family:var(--en);font-size:.68rem;letter-spacing:.22em;color:hsl(var(--gold))}
+.craft-panel h3{font-family:var(--serif);font-size:clamp(1.7rem,2.6vw,2.35rem);font-weight:500;letter-spacing:.1em;margin:.85rem 0 1rem}
+.craft-description{font-size:.9rem;color:hsl(var(--ink-dim));line-height:2;min-height:7.2em}
+.craft-progress{height:1px;background:hsl(var(--ink)/.12);margin:1.7rem 0}
+.craft-progress span{display:block;height:100%;background:hsl(var(--gold));transition:width .5s var(--ease)}
+.craft-steps{list-style:none;display:grid;gap:.35rem}
+.craft-step-button{width:100%;border:0;border-left:1px solid hsl(var(--ink)/.14);background:transparent;text-align:left;padding:.62rem .8rem;color:hsl(var(--ink-dim));font-size:.78rem;letter-spacing:.08em;cursor:pointer;display:flex;gap:1rem;transition:color .25s,border-color .25s,background .25s}
+.craft-step-button span{font-family:var(--en);font-size:.68rem;color:hsl(var(--gold)/.6)}
+.craft-step-button:hover{color:hsl(var(--ink));background:hsl(var(--ink)/.025)}
+.craft-step-button[aria-current="step"]{border-left-color:hsl(var(--gold));color:hsl(var(--ink));background:hsl(var(--gold)/.05)}
+.craft-step-button[aria-current="step"] span{color:hsl(var(--gold))}
+.craft-controls{display:flex;align-items:center;gap:.65rem;margin-top:auto;padding-top:1.8rem}
+.icon-button,.text-button{border:var(--line);background:transparent;min-width:44px;height:44px;cursor:pointer;transition:border-color .3s,color .3s,background .3s}
+.icon-button{width:44px;font-size:1rem}
+.text-button{padding:0 1rem;font-size:.72rem;letter-spacing:.08em}
+.icon-button:hover,.text-button:hover{border-color:hsl(var(--gold));color:hsl(var(--gold));background:hsl(var(--gold)/.04)}
+.craft-controls .text-button:last-child{margin-left:auto}
+.craft-facts{display:grid;grid-template-columns:repeat(3,1fr);border:var(--line);border-top:0}
+.craft-fact{padding:1.4rem 2rem;border-right:var(--line)}
+.craft-fact:last-child{border-right:0}
+.craft-fact strong{font-family:var(--en);font-size:1.45rem;color:hsl(var(--gold));font-weight:400;margin-right:.65rem}
+.craft-fact span{font-size:.76rem;color:hsl(var(--ink-dim));letter-spacing:.08em}
+.collection-section{background:radial-gradient(circle at 85% 25%,hsl(var(--gold)/.07),transparent 32%)}
+.collection-section::before{content:"藏";position:absolute;right:2vw;top:7rem;font-family:var(--serif);font-size:min(34vw,480px);line-height:1;color:hsl(var(--gold)/.018);pointer-events:none}
+.collection-shell{position:relative;border:var(--gold-line);background:hsl(220 20% 5%/.9)}
+.archive-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.5rem;border-bottom:var(--gold-line);font-family:var(--en);font-size:.63rem;letter-spacing:.2em;color:hsl(var(--gold));background:hsl(var(--gold)/.035)}
+.archive-status{display:flex;align-items:center;gap:.6rem;color:hsl(var(--ink-dim));font-family:var(--sans);letter-spacing:.12em}
+.archive-status::before{content:"";width:5px;height:5px;border-radius:50%;background:hsl(var(--gold));box-shadow:0 0 10px hsl(var(--gold)/.6)}
+.collection-browser{display:grid;grid-template-columns:300px minmax(0,1fr)}
+.collection-index{border-right:var(--gold-line);min-width:0}
+.index-header{display:flex;justify-content:space-between;padding:1.3rem 1.4rem;border-bottom:var(--line);font-size:.73rem;letter-spacing:.12em}
+.index-header span:last-child{color:hsl(var(--ink-dim));font-size:.66rem}
+.index-list{display:flex;flex-direction:column}
+.collection-item{position:relative;width:100%;border:0;border-bottom:var(--line);background:transparent;text-align:left;padding:1.35rem 1.4rem;cursor:pointer;transition:background .35s}
+.collection-item::before{content:"";position:absolute;right:1.25rem;top:50%;width:5px;height:5px;background:hsl(var(--gold-bright));transform:translateY(-50%) rotate(45deg) scale(0);transition:transform .35s var(--ease)}
+.collection-item:hover{background:hsl(var(--gold)/.045)}
+.collection-item[aria-pressed="true"]{background:hsl(var(--gold)/.085)}
+.collection-item[aria-pressed="true"]::before{transform:translateY(-50%) rotate(45deg) scale(1)}
+.collection-item .item-no{display:block;font-family:var(--en);font-size:.6rem;letter-spacing:.15em;color:hsl(var(--gold));margin-bottom:.4rem}
+.collection-item strong{display:block;font-family:var(--serif);font-size:.96rem;font-weight:500;letter-spacing:.06em;line-height:1.6}
+.collection-item .item-meta{display:block;font-size:.68rem;color:hsl(var(--ink-dim));margin-top:.35rem;letter-spacing:.08em}
+.index-footnote{padding:1.2rem 1.4rem;font-size:.65rem;line-height:1.8;color:hsl(var(--ink-dim));letter-spacing:.05em}
+.collection-record{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(350px,.92fr);min-width:0}
+.record-visual{position:relative;min-height:640px;overflow:hidden;background:hsl(var(--bg-2));border-right:var(--line);transform:perspective(1100px) rotateX(var(--gilt-rx,0deg)) rotateY(var(--gilt-ry,0deg))}
+.record-image{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;filter:saturate(.82) contrast(1.03);transition:opacity .3s,transform 1s var(--ease)}
+.record-visual:hover .record-image{transform:scale(1.025)}
+.record-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,hsl(var(--bg)/.36) 0%,transparent 28%,transparent 72%,hsl(var(--bg)/.55) 100%);pointer-events:none}
+.record-image.is-changing{opacity:.15}
+.record-badge{position:absolute;top:22px;left:22px;z-index:2;background:hsl(var(--bg)/.86);backdrop-filter:blur(8px);border:var(--gold-line);padding:.42rem .75rem;font-family:var(--en);font-size:.6rem;letter-spacing:.16em;color:hsl(var(--gold-bright))}
+.record-image-note{position:absolute;z-index:2;bottom:18px;left:22px;font-size:.64rem;letter-spacing:.1em;color:hsl(var(--ink)/.86);background:hsl(var(--bg)/.8);border:var(--line);padding:.3rem .6rem}
+.record-info{padding:clamp(2rem,3.4vw,3.4rem);display:flex;flex-direction:column;min-width:0}
+.record-category{font-size:.68rem;letter-spacing:.18em;color:hsl(var(--gold))}
+.record-info h3{font-family:var(--serif);font-size:clamp(1.6rem,2.3vw,2.2rem);line-height:1.5;font-weight:600;letter-spacing:.07em;margin:.8rem 0 1rem}
+.record-summary{font-size:.84rem;color:hsl(var(--ink-dim));line-height:1.95}
+.record-metadata{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.5rem;margin:1.7rem 0;border-top:var(--line)}
+.record-metadata div{padding:.85rem 0;border-bottom:var(--line);min-width:0}
+.record-metadata dt{font-size:.62rem;letter-spacing:.14em;color:hsl(var(--ink-dim));margin-bottom:.2rem}
+.record-metadata dd{font-family:var(--serif);font-size:.8rem;letter-spacing:.04em;overflow-wrap:anywhere}
+.record-value{border-top:1px solid hsl(var(--gold)/.28);padding-top:1rem}
+.record-value h4{font-size:.7rem;letter-spacing:.15em;color:hsl(var(--gold));font-weight:500;margin-bottom:.4rem}
+.record-value p{font-size:.8rem;color:hsl(var(--ink-dim));line-height:1.9}
+.record-controls{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:1.8rem}
+.record-controls span{font-family:var(--en);font-size:.65rem;letter-spacing:.18em;color:hsl(var(--ink-dim))}
+.record-controls>div{display:flex;gap:.6rem}
+.collection-taxonomy{display:grid;grid-template-columns:repeat(4,1fr);margin-top:2rem;border-block:var(--line)}
+.taxonomy-item{padding:1.8rem 2rem;border-right:var(--line)}
+.taxonomy-item:last-child{border-right:0}
+.taxonomy-item .en{font-family:var(--en);font-size:.58rem;letter-spacing:.18em;color:hsl(var(--gold))}
+.taxonomy-item h3{font-family:var(--serif);font-size:1.2rem;letter-spacing:.15em;margin:.35rem 0 .6rem;font-weight:500}
+.taxonomy-item p{font-size:.76rem;color:hsl(var(--ink-dim));line-height:1.85}
+.heritage-section{overflow:hidden}
+.heritage-layout{display:grid;grid-template-columns:minmax(300px,.85fr) minmax(0,1.15fr);gap:clamp(3rem,7vw,7rem);align-items:center}
+.heritage-visual{position:relative;min-height:640px;outline:1px solid hsl(var(--gold)/.32);outline-offset:-1px;padding:12px;background:hsl(var(--bg-2))}
+.heritage-visual img{width:100%;height:100%;position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:cover;filter:saturate(.78) brightness(.8)}
+.heritage-visual::after{content:"";position:absolute;inset:12px;background:linear-gradient(180deg,transparent 55%,hsl(var(--bg)/.82));pointer-events:none}
+.heritage-visual-caption{position:absolute;z-index:2;bottom:34px;left:34px;right:34px;display:flex;justify-content:space-between;gap:1rem;align-items:end}
+.heritage-visual-caption strong{font-family:var(--serif);font-size:1.4rem;font-weight:400;letter-spacing:.15em}
+.heritage-visual-caption span{font-family:var(--en);font-size:.58rem;letter-spacing:.16em;color:hsl(var(--gold));text-align:right}
+.heritage-content .section-title{font-size:clamp(2rem,3.5vw,3.3rem)}
+.heritage-paths{margin-top:2.5rem;border-top:var(--gold-line)}
+.heritage-path{display:grid;grid-template-columns:46px 130px 1fr;gap:1rem;padding:1.5rem 0;border-bottom:var(--line);align-items:start}
+.heritage-path .no{font-family:var(--en);font-size:.68rem;color:hsl(var(--gold));padding-top:.25rem}
+.heritage-path h3{font-family:var(--serif);font-size:1rem;letter-spacing:.1em;font-weight:500}
+.heritage-path p{font-size:.8rem;color:hsl(var(--ink-dim));line-height:1.9}
+.heritage-quote{font-family:var(--serif);font-size:1.05rem;letter-spacing:.08em;color:hsl(var(--gold-bright));margin:2rem 0;line-height:1.9}
+.heritage-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.footer{background:hsl(225 22% 5%);border-top:var(--gold-line);padding:4rem 6vw 2rem}
+.footer-grid{width:min(var(--content),100%);margin:auto;display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:start}
+.footer-brand p{max-width:430px;color:hsl(var(--ink-dim));font-size:.78rem;margin-top:1rem;line-height:1.9}
+.footer-nav{display:flex;gap:2rem;list-style:none;font-size:.76rem;letter-spacing:.1em;color:hsl(var(--ink-dim))}
+.footer-nav a:hover{color:hsl(var(--gold))}
+.footer-bottom{width:min(var(--content),100%);margin:3rem auto 0;padding-top:1.4rem;border-top:var(--line);display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;font-size:.66rem;letter-spacing:.08em;color:hsl(var(--ink-dim))}
+.footer-bottom a{color:hsl(var(--gold)/.8)}
+.gilt-surface{--gilt-x:50%;--gilt-y:50%;--gilt-o:0;--gilt-a:0deg;--gilt-g:1;--gilt-i:1}
+.gilt-light,.gilt-glint{position:absolute;inset:0;z-index:2;pointer-events:none}
+.gilt-light{mix-blend-mode:soft-light;opacity:calc(var(--gilt-o)*var(--gilt-i));background:radial-gradient(circle 480px at var(--gilt-x) var(--gilt-y),hsl(46 85% 74%/.7),hsl(46 60% 55%/.28) 45%,transparent 72%)}
+.gilt-glint{mix-blend-mode:screen;opacity:calc(var(--gilt-o)*var(--gilt-g)*var(--gilt-i)*.9);-webkit-mask-image:radial-gradient(circle 300px at var(--gilt-x) var(--gilt-y),#000 0%,rgb(0 0 0/.55) 52%,transparent 78%);mask-image:radial-gradient(circle 300px at var(--gilt-x) var(--gilt-y),#000 0%,rgb(0 0 0/.55) 52%,transparent 78%)}
+.gilt-glint-core{position:absolute;left:var(--gilt-x);top:var(--gilt-y);width:340px;height:110px;transform:translate(-50%,-50%) rotate(calc(var(--gilt-a) + 90deg));background:radial-gradient(ellipse 58% 34% at 50% 50%,hsl(48 92% 82%/.3),hsl(47 82% 66%/.11) 46%,transparent 72%)}
+.record-visual .gilt-light,.record-visual .gilt-glint{z-index:1}
+.hero-artwork.is-gilt,.record-visual.is-gilt{will-change:transform}
+.jinbao-dock{position:fixed;right:28px;bottom:26px;z-index:1200;border:1px solid hsl(var(--gold)/.6);background:hsl(var(--bg-2)/.94);width:64px;height:64px;border-radius:50%;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 40px hsl(0 0% 0%/.35);transition:border-color .3s,transform .3s var(--ease)}
+.jinbao-dock:hover{transform:translateY(-4px);border-color:hsl(var(--gold-bright))}
+.jinbao-dock svg{width:48px;height:48px}
+.jinbao-dock .dock-label{position:absolute;right:76px;white-space:nowrap;background:hsl(var(--bg-2));border:var(--gold-line);padding:.42rem .7rem;color:hsl(var(--ink));font-size:.66rem;letter-spacing:.12em;opacity:0;transform:translateX(8px);transition:opacity .25s,transform .25s;pointer-events:none}
+.jinbao-dock:hover .dock-label,.jinbao-dock:focus-visible .dock-label{opacity:1;transform:none}
+.jinbao-dock .dock-dot{position:absolute;right:1px;top:2px;width:10px;height:10px;border-radius:50%;background:hsl(var(--cinnabar));border:2px solid hsl(var(--bg-2))}
+.jinbao-dialog{width:min(440px,calc(100vw - 32px));max-width:none;height:auto;max-height:calc(100dvh - 48px);margin:auto 28px 24px auto;padding:0;border:var(--gold-line);background:hsl(var(--bg-2));color:hsl(var(--ink));box-shadow:0 30px 100px hsl(0 0% 0%/.6)}
+.jinbao-dialog::backdrop{background:hsl(0 0% 0%/.72);backdrop-filter:blur(3px)}
+.jinbao-dialog[open]{animation:dialogIn .35s var(--ease)}
+@keyframes dialogIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.guide-head{display:flex;align-items:center;gap:1rem;padding:1.4rem 1.5rem;border-bottom:var(--gold-line)}
+.guide-head svg{width:52px;height:52px;flex:none}
+.guide-head h2{font-family:var(--serif);font-size:1.35rem;font-weight:600;letter-spacing:.12em}
+.guide-head p{font-size:.62rem;letter-spacing:.16em;color:hsl(var(--gold))}
+.guide-close{margin-left:auto;align-self:flex-start;width:38px;height:38px;border:var(--line);background:transparent;cursor:pointer;font-size:1.1rem}
+.guide-close:hover{border-color:hsl(var(--gold));color:hsl(var(--gold))}
+.guide-body{padding:1.5rem}
+.guide-lead{font-family:var(--serif);font-size:1rem;line-height:2;color:hsl(var(--ink)/.9)}
+.guide-steps{list-style:none;margin:1.4rem 0}
+.guide-steps li{display:grid;grid-template-columns:34px 1fr;gap:.8rem;padding:.8rem 0;border-top:var(--line);font-size:.84rem;line-height:1.8;color:hsl(var(--ink-dim))}
+.guide-steps li span{font-family:var(--en);font-size:.66rem;color:hsl(var(--gold));padding-top:.15rem}
+.guide-foot{padding-top:1rem;border-top:var(--gold-line);font-size:.72rem;line-height:1.8;color:hsl(var(--ink-dim))}
+@media (max-width:1200px){
+  .nav-links{gap:1.35rem}.btn-guide{display:none}
+  .hero-artwork{right:4vw;width:44vw}.hero-content{max-width:530px}
+  .craft-exhibit{grid-template-columns:1fr}.craft-visual{min-height:560px;border-right:0;border-bottom:var(--gold-line)}
+  .collection-browser{grid-template-columns:1fr}.collection-index{border-right:0;border-bottom:var(--gold-line)}
+  .index-list{display:grid;grid-template-columns:repeat(2,1fr)}.collection-item:nth-child(odd){border-right:var(--line)}
+  .index-footnote{display:none}.record-visual{min-height:620px}
+  .heritage-layout{gap:3rem}.heritage-path{grid-template-columns:38px 110px 1fr}
+}
+@media (max-width:992px){
+  .narrative-index{grid-template-columns:repeat(3,1fr)}.narrative-link:nth-child(3){border-right:0}
+  .navbar{padding:1rem 4vw}.menu-toggle{display:grid}.nav-actions{gap:.6rem}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:hsl(var(--bg)/.98);border-bottom:var(--gold-line);padding:1.2rem 4vw 1.6rem;flex-direction:column;gap:.2rem}
+  .nav-links.is-open{display:flex}.nav-links a{display:block;padding:.65rem 0}.nav-links a::after{display:none}.nav-mobile-guide{display:block;margin-top:.5rem;padding-top:.5rem;border-top:var(--line)}.nav-mobile-guide a{color:hsl(var(--gold-bright))}
+  .hero{min-height:660px;align-items:flex-end;padding-top:92px;padding-bottom:10vh}.hero-artwork{opacity:.3;right:4vw;width:min(68vw,420px);filter:blur(.6px)}
+  .hero-content{max-width:620px}.hero-desc{max-width:520px}.egg-2,.egg-3,.egg-4{display:none}
+  .history-layout{grid-template-columns:1fr;gap:3rem}.history-statement{position:static}.history-statement>p{max-width:600px}
+  .history-stats{max-width:480px}.collection-record{grid-template-columns:1fr}.record-visual{min-height:580px;border-right:0;border-bottom:var(--line)}
+  .collection-taxonomy{grid-template-columns:repeat(2,1fr)}.taxonomy-item:nth-child(2){border-right:0}.taxonomy-item:nth-child(-n+2){border-bottom:var(--line)}
+  .heritage-layout{grid-template-columns:1fr}.heritage-visual{min-height:580px}.heritage-content{max-width:720px}
+}
+@media (max-width:720px){
+  :root{--section-space:5rem}.container{width:90vw}.brand-sub{font-size:.5rem}.brand-title{font-size:1.15rem}.brand-seal{width:28px;height:28px}.menu-toggle{width:44px;height:44px}
+  .hero{padding:92px 5vw 72px;min-height:auto;align-items:flex-end}.hero-title{font-size:clamp(2.7rem,12vw,3.4rem)}.hero-title span{letter-spacing:.14em}.hero-desc{font-size:.86rem}.hero-artwork{position:relative;right:auto;top:auto;transform:none;width:100%;max-width:none;aspect-ratio:16/10;margin-bottom:1.5rem;opacity:.88;filter:none}
+  .hero-content{width:100%}.hero{flex-direction:column-reverse;justify-content:flex-end;align-items:stretch}
+  .hero-cta{gap:.7rem}.btn-gold,.btn-outline{padding:.8rem 1.2rem;font-size:.76rem}.scroll-indicator{display:none}.egg{font-size:.75rem}.egg-1{left:8%}.egg-5{display:none}.coord-2{display:none}
+  .narrative-index{grid-template-columns:repeat(2,1fr)}.narrative-link{padding:1.4rem 5vw;border-bottom:var(--line)}.narrative-link:nth-child(2),.narrative-link:nth-child(4){border-right:0}.narrative-link:nth-child(3){border-right:var(--line)}.narrative-link:last-child{grid-column:1/-1;border-right:0}.narrative-link strong{font-size:1.05rem}.narrative-link span:last-child{display:block;margin-top:.2rem}
+  .section-heading{gap:1rem;margin-bottom:2.8rem}.chapter-no{font-size:4rem}.section-title{font-size:2rem}.section-intro{font-size:.85rem}
+  .history-timeline::before{left:77px}.history-event{grid-template-columns:60px 16px 1fr;gap:.8rem}.history-time{font-size:.68rem}.history-event h3{font-size:1.08rem}.history-event p{font-size:.8rem}
+  .craft-switch{display:flex;width:100%}.craft-tab{flex:1;padding:.65rem .5rem}.craft-visual{min-height:0;aspect-ratio:4/3}.craft-panel{padding:1.6rem 1.4rem 2.2rem}.craft-description{min-height:0}.craft-controls{flex-wrap:wrap;padding-right:4.2rem}.craft-controls .text-button:last-child{margin-left:0}.craft-facts{grid-template-columns:1fr}.craft-fact{border-right:0;border-bottom:var(--line);padding:1rem 1.4rem}.craft-fact:last-child{border-bottom:0}
+  .archive-bar{padding:.85rem 1rem;font-size:.52rem;letter-spacing:.12em}.archive-status{font-size:.58rem}.index-list{display:flex;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:hsl(var(--gold)/.45) transparent;padding-bottom:4px}.collection-item{flex:0 0 min(78vw,280px);scroll-snap-align:start;border-right:var(--line)}.collection-item:nth-child(odd){border-right:var(--line)}.record-visual{min-height:430px}.record-info{padding:1.6rem}.record-metadata{gap:0 1rem}.collection-taxonomy{grid-template-columns:1fr}.taxonomy-item{border-right:0;border-bottom:var(--line);padding:1.4rem}.taxonomy-item:nth-child(2){border-bottom:var(--line)}.taxonomy-item:last-child{border-bottom:0}
+  .heritage-visual{min-height:480px}.heritage-path{grid-template-columns:34px 1fr}.heritage-path p{grid-column:2}.heritage-visual-caption{left:26px;right:26px}.heritage-visual-caption span{display:none}
+  .footer{padding:3rem 5vw 6rem}.footer-grid{grid-template-columns:1fr;gap:2rem}.footer-nav{gap:1.4rem;flex-wrap:wrap}.footer-bottom{margin-top:2rem}
+  .jinbao-dock{right:18px;bottom:18px;width:58px;height:58px}.jinbao-dock svg{width:44px;height:44px}.jinbao-dock .dock-label{display:none}
+  .jinbao-dialog{margin:auto;width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.gilt-light,.gilt-glint{display:none}.dot-pulse,.scroll-line,.gold-sweep,.craft-focus::before{animation:none}
+}
+</style>
+</head>
+<body data-guide-title="展馆首页导览" data-guide-lead="循着一根丝线，从南京云锦的历史源流进入技艺、藏品、传承与价值。你可以按页面顺序参观，也可以从导航直接进入感兴趣的展厅。" data-guide-steps="先看锦史：理解云锦从古代织造到当代非遗的脉络|再逛四厅：依次体验锦艺、锦藏、锦承与价值|进入价值专题：读懂东方美学，并尝试生成数字藏书票|继续探索：每个展厅都有下一专题或下一展厅的入口" data-guide-foot="首页的金色光效会随鼠标移动。移动端可使用导航菜单进入各个展厅。">
+<a class="skip-link" href="#main">跳至主要内容</a>
+<header class="navbar" id="navbar">
+  <a href="#top" class="brand" aria-label="锦承数字展馆首页">
+    <div class="brand-seal" aria-hidden="true">锦</div>
+    <div><div class="brand-title">锦承</div><span class="brand-sub">JINCHENG · YUNJIN MUSEUM</span></div>
+  </a>
+  <nav aria-label="主导航">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#top" class="active" aria-current="page">首页</a></li>
+      <li><a href="#history">锦史</a></li>
+      <li><a href="craft.html">锦艺</a></li>
+      <li><a href="collection.html">锦藏</a></li>
+      <li><a href="heritage.html">锦承</a></li>
+      <li><a href="value.html">价值</a></li>
+      <li class="nav-mobile-guide"><a href="collection.html">锦藏精选导览 ↗</a></li>
+    </ul>
+  </nav>
+  <div class="nav-actions">
+    <a class="btn-guide" href="collection.html"><span class="dot-pulse" aria-hidden="true"></span>锦藏精选导览</a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="heroTitle">
+  <div class="hero-loom" aria-hidden="true"></div>
+  <div class="hero-hidden" aria-hidden="true">
+    <div class="egg egg-1">寸锦寸金<small>INCH OF BROCADE, INCH OF GOLD</small></div>
+    <div class="egg egg-2">通经断纬 · 逐花异色<small>WEFT-BROCADE TECHNIQUE</small></div>
+    <div class="egg egg-3">挑花结本 · 古代编程<small>ANCIENT BINARY MEMORY</small></div>
+    <div class="egg egg-4">天衣无缝 · 灿若云霞<small>IMPERIAL TEXTILE ART</small></div>
+    <div class="egg egg-5">双人拽花 · 默契相承<small>TWO-ARTISAN LOOM</small></div>
+    <div class="coord coord-1">32°03′N · 118°46′E — 南京</div>
+    <div class="coord coord-2">经 118°46′ / 纬 32°03′</div>
+  </div>
+  <div class="hero-artwork">
+    <div class="hero-artwork-inner">
+      <img class="hero-photo" src="assets/brocade-detail.jpg" alt="金地云龙纹云锦细节，金线龙纹与彩色云气交织" fetchpriority="high" decoding="async">
+      <div class="gold-sweep" aria-hidden="true"></div>
+      <div class="artifact-meta"><span>云锦 · 金地云龙纹</span><span>数字典藏 · 南京</span></div>
+    </div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-kicker">Nanjing Yunjin · Intangible Heritage</p>
+    <h1 class="hero-title" id="heroTitle">锦承<span>南京云锦非遗数字展馆</span></h1>
+    <p class="hero-desc">从历史源流到经纬织造，从艺术典藏到当代新生。循着一根丝线，读懂南京云锦跨越千年的文化叙事。</p>
+    <div class="hero-cta">
+      <a class="btn-gold" href="collection.html">进入锦藏 <span aria-hidden="true">→</span></a>
+      <a class="btn-outline" href="#craft">探索云锦织造</a>
+    </div>
+    <p class="egg-hint"><span class="hint-pointer">移动鼠标，照亮暗处的云锦密码</span><span class="hint-touch">轻触或滑动，探索暗处的云锦密码</span></p>
+  </div>
+  <a class="scroll-indicator" href="#history" aria-label="向下浏览锦史">SCROLL<span class="scroll-line" aria-hidden="true"></span></a>
+</section>
+
+<nav class="narrative-index" aria-label="五大板块导览">
+  <a class="narrative-link" href="#history"><span class="en">01 · ORIGINS</span><strong>锦史</strong><span>云锦从哪里来</span></a>
+  <a class="narrative-link" href="#craft"><span class="en">02 · CRAFT</span><strong>锦艺</strong><span>云锦如何织造</span></a>
+  <a class="narrative-link" href="collection.html"><span class="en">03 · COLLECTION</span><strong>锦藏</strong><span>云锦有何艺术价值</span></a>
+  <a class="narrative-link" href="heritage.html"><span class="en">04 · HERITAGE</span><strong>锦承</strong><span>云锦如何接续传承</span></a>
+  <a class="narrative-link" href="value.html"><span class="en">05 · VALUE</span><strong>价值</strong><span>云锦如何走向当代</span></a>
+</nav>
+
+<section class="chapter history-section" id="history" aria-labelledby="historyTitle">
+  <div class="container">
+    <header class="section-heading reveal">
+      <div>
+        <h2 class="section-title" id="historyTitle">锦史 · <span class="phrase">千年经纬</span>，金陵源流</h2>
+        <p class="section-intro">云锦不是突然出现的华美织物。它生长于南京的城市文脉，在官营织造、皇家审美与匠人经验中层层累积，最终成为“灿若云霞”的丝织艺术。</p>
+      </div>
+      <span class="chapter-no" aria-hidden="true">01</span>
+    </header>
+    <div class="history-layout">
+      <aside class="history-statement reveal">
+        <p class="large">从斗场锦署的一缕丝线，到人类非遗的<em>一片云霞</em>。</p>
+        <p>沿着六个时间节点，理解云锦如何从古代织锦机构中的专门生产，发展为兼具历史、艺术与技术价值的文化载体。</p>
+        <div class="history-stats">
+          <div class="history-stat"><strong>1600+</strong><span>年南京丝织历史</span></div>
+          <div class="history-stat"><strong>4</strong><span>大传统品类</span></div>
+          <div class="history-stat"><strong>2006</strong><span>入选国家级非遗</span></div>
+          <div class="history-stat"><strong>2009</strong><span>入选人类非遗代表作名录</span></div>
+        </div>
+      </aside>
+      <ol class="history-timeline reveal">
+        <li class="history-event">
+          <time class="history-time">东晋 · 417</time><span class="history-dot" aria-hidden="true"></span>
+          <div><h3>斗场锦署，官营织锦肇始</h3><p>东晋末年，建康出现专门生产织锦的机构“斗场锦署”。南京丝织业由此形成更为明确的官营生产传统，为此后云锦的发展奠定基础。</p></div>
+        </li>
+        <li class="history-event">
+          <time class="history-time">元代</time><span class="history-dot" aria-hidden="true"></span>
+          <div><h3>织金兴起，华贵风格渐成</h3><p>南京云锦的织金装饰约始于元代。金线与丝织物结合，使纹样呈现鲜明的光泽与等级象征，也为明清云锦的金碧风格铺垫。</p></div>
+        </li>
+        <li class="history-event">
+          <time class="history-time">明清</time><span class="history-dot" aria-hidden="true"></span>
+          <div><h3>江宁织造，技艺臻于繁盛</h3><p>彩色妆花织金在明清两代达到繁盛。云锦服务于宫廷服用与赏赐，纹样设计、材料准备、挑花结本和上机织造形成严密分工。</p></div>
+        </li>
+        <li class="history-event">
+          <time class="history-time">1954</time><span class="history-dot" aria-hidden="true"></span>
+          <div><h3>抢救保护，重拾技艺文脉</h3><p>南京市文化局成立云锦研究工作组，系统开展技艺调查、纹样整理与老艺人经验记录，云锦由行业自救转入有组织的保护与研究。</p></div>
+        </li>
+        <li class="history-event">
+          <time class="history-time">2006</time><span class="history-dot" aria-hidden="true"></span>
+          <div><h3>入选首批国家级非遗</h3><p>“南京云锦木机妆花手工织造技艺”列入第一批国家级非物质文化遗产名录，项目编号Ⅷ-13，传统技艺价值获得国家层面确认。</p></div>
+        </li>
+        <li class="history-event">
+          <time class="history-time">2009</time><span class="history-dot" aria-hidden="true"></span>
+          <div><h3>走向人类共享的文化遗产</h3><p>南京云锦织造技艺列入联合国教科文组织人类非物质文化遗产代表作名录。保护与传承由此拥有更广阔的公共视野。</p></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="chapter chapter-alt" id="craft" aria-labelledby="craftTitle">
+  <div class="container">
+    <header class="section-heading reveal">
+      <div>
+        <h2 class="section-title" id="craftTitle">锦艺 · <span class="phrase">一梭一线</span>，妙手成天工</h2>
+        <p class="section-intro">云锦的美，首先是一套精密的手工系统。选择“大花楼木织机”或“妆花技艺”，逐步查看纹样如何被记录、经线如何被提起、彩纬如何成就云霞。</p><a class="text-link craft-entry" href="craft.html">进入技艺厅，深入拆解织造系统 <span aria-hidden="true">→</span></a>
+      </div>
+      <span class="chapter-no" aria-hidden="true">02</span>
+    </header>
+    <div class="craft-switch reveal" role="tablist" aria-label="选择技艺演示">
+      <button class="craft-tab" id="loomTab" type="button" role="tab" aria-selected="true" aria-controls="craftExhibit" data-mode="loom">大花楼木织机</button>
+      <button class="craft-tab" id="zhuanghuaTab" type="button" role="tab" aria-selected="false" aria-controls="craftExhibit" data-mode="zhuanghua" tabindex="-1">妆花技艺</button>
+    </div>
+    <div class="reveal">
+      <div class="craft-exhibit" id="craftExhibit" role="tabpanel" aria-labelledby="loomTab">
+        <div class="craft-visual" id="craftVisual" data-mode="loom">
+          <img class="craft-photo" id="craftImage" src="assets/loom-artisans.jpg" alt="两位匠人在大花楼木织机上协作织造云锦" loading="lazy" decoding="async">
+          <div class="craft-grid" aria-hidden="true"></div>
+          <div class="craft-visual-top"><span>DIGITAL CRAFT LAB</span><span id="craftModeEn">JACQUARD LOOM</span></div>
+          <div class="craft-focus" id="craftFocus" aria-hidden="true"><span id="craftFocusLabel">花本</span></div>
+          <div class="craft-shuttle" aria-hidden="true"></div>
+          <div class="craft-visual-caption"><strong id="craftVisualTitle">大花楼木织机</strong><span id="craftVisualMeta">TWO ARTISANS<br>ONE BROCADE</span></div>
+        </div>
+        <div class="craft-panel">
+          <span class="craft-step-no" id="craftStepNo">STEP 01 / 04</span>
+          <h3 id="craftStepTitle">花本悬于花楼</h3>
+          <p class="craft-description" id="craftDescription">纹样先由图纸转译为花本，脚子线与耳子线记录提花次序。它像一套古老的“程序”，告诉织机哪些经线应当在某一次织造中抬起。</p>
+          <div class="craft-progress" aria-hidden="true"><span id="craftProgress" style="width:25%"></span></div>
+          <ol class="craft-steps" id="craftSteps" aria-label="织造步骤"></ol>
+          <div class="craft-controls">
+            <button class="icon-button" id="craftPrev" type="button" aria-label="上一步">←</button>
+            <button class="icon-button" id="craftNext" type="button" aria-label="下一步">→</button>
+            <button class="text-button" id="craftPlay" type="button" aria-pressed="false">自动演示</button>
+            <button class="text-button" id="craftReset" type="button">回到首步</button>
+          </div>
+        </div>
+      </div>
+      <div class="craft-facts">
+        <div class="craft-fact"><strong>1,924</strong><span>个木机构件</span></div>
+        <div class="craft-fact"><strong>2</strong><span>人上下协作</span></div>
+        <div class="craft-fact"><strong>5–6 cm</strong><span>双人织造一日约完成</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter collection-section" id="collection" aria-labelledby="collectionTitle">
+  <div class="container">
+    <header class="section-heading reveal">
+      <div>
+        <h2 class="section-title" id="collectionTitle">锦藏 · 以藏品，见证云锦之美</h2>
+        <p class="section-intro">这里不是图片的堆叠，而是一座可阅读的数字藏品库。从藏品编号、年代与材质，到工艺、纹样和艺术价值，让每一件云锦都作为真正的艺术作品被观看与理解。</p>
+      </div>
+      <span class="chapter-no" aria-hidden="true">03</span>
+    </header>
+    <div class="collection-shell reveal">
+      <div class="archive-bar"><span>JINCHENG · COLLECTION DATABASE</span><span class="archive-status">精选数字档案 04 件</span></div>
+      <div class="collection-browser">
+        <aside class="collection-index" aria-label="藏品目录">
+          <div class="index-header"><span>藏品目录</span><span>按编号浏览</span></div>
+          <div class="index-list">
+            <button class="collection-item" type="button" data-index="0" aria-pressed="true">
+              <span class="item-no">YJ-ZH-001</span><strong>黄地妆花龙纹华盖</strong><span class="item-meta">明 · 妆花</span>
+            </button>
+            <button class="collection-item" type="button" data-index="1" aria-pressed="false">
+              <span class="item-no">YJ-ZH-002</span><strong>黄地妆花织金龙纹袍料</strong><span class="item-meta">清 · 妆花 / 织金</span>
+            </button>
+            <button class="collection-item" type="button" data-index="2" aria-pressed="false">
+              <span class="item-no">YJ-ZJ-003</span><strong>金地云龙纹锦</strong><span class="item-meta">近现代 · 织金</span>
+            </button>
+            <button class="collection-item" type="button" data-index="3" aria-pressed="false">
+              <span class="item-no">YJ-GJ-004</span><strong>云鹤纹补服（纹样复原）</strong><span class="item-meta">清制式 · 数字复原</span>
+            </button>
+          </div>
+          <p class="index-footnote">点击藏品编号，在同一展陈空间中切换档案。藏品信息为数字展陈示例，定名与年代以馆方著录为准。</p>
+        </aside>
+        <article class="collection-record" aria-label="当前藏品档案">
+          <div class="record-visual">
+            <img class="record-image" id="recordImage" src="assets/dragon-canopy.jpg" alt="黄地妆花龙纹华盖数字展示图" loading="lazy">
+            <span class="record-badge" id="recordBadge">DIGITAL OBJECT · 001</span>
+            <span class="record-image-note">数字展陈示例图像</span>
+          </div>
+          <div class="record-info">
+            <span class="record-category" id="recordCategory">妆花 · ZHUANGHUA</span>
+            <h3 id="recordTitle" aria-live="polite">黄地妆花龙纹华盖</h3>
+            <p class="record-summary" id="recordSummary">黄地之上，龙纹与莲花交错铺陈，四周云气与龙纹层层呼应。浓艳色彩由金线收束，呈现明代妆花织物饱满而庄严的秩序。</p>
+            <dl class="record-metadata">
+              <div><dt>藏品编号</dt><dd id="metaId">YJ-ZH-001</dd></div>
+              <div><dt>年代</dt><dd id="metaEra">明</dd></div>
+              <div><dt>品类</dt><dd id="metaType">妆花</dd></div>
+              <div><dt>主要材质</dt><dd id="metaMaterial">蚕丝、金线</dd></div>
+              <div><dt>核心工艺</dt><dd id="metaCraft">妆花、织金</dd></div>
+              <div><dt>纹样主题</dt><dd id="metaMotif">龙纹、莲花、云气</dd></div>
+            </dl>
+            <div class="record-value"><h4>艺术价值</h4><p id="recordValue">妆花的价值不只在“华丽”，更在于彩纬可以依纹配色、局部盘织，使同一件作品拥有近乎绘画般的层次。</p></div>
+            <div class="record-controls"><span id="recordCount">01 / 04</span><div><button class="icon-button" id="recordPrev" type="button" aria-label="上一件藏品">←</button><button class="icon-button" id="recordNext" type="button" aria-label="下一件藏品">→</button></div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="collection-taxonomy reveal" aria-label="云锦四大品类">
+      <article class="taxonomy-item"><span class="en">01 · ZHUANGHUA</span><h3>妆花</h3><p>以通经断纬、挖花盘织、逐花异色见长，色彩最丰富，工艺最复杂。</p></article>
+      <article class="taxonomy-item"><span class="en">02 · ZHIJIN</span><h3>织金</h3><p>以金线显花，借缎地变化与金属光泽形成富丽而清晰的装饰效果。</p></article>
+      <article class="taxonomy-item"><span class="en">03 · KUDUAN</span><h3>库缎</h3><p>以缎纹组织为主，花地与底色明暗相映，讲究纹样的比例与秩序。</p></article>
+      <article class="taxonomy-item"><span class="en">04 · KUJIN</span><h3>库锦</h3><p>以彩纬或金线显花，兼具多彩与织金效果，呈现端庄华丽的锦面。</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="chapter chapter-alt heritage-section" id="heritage" aria-labelledby="heritageTitle">
+  <div class="container">
+    <div class="heritage-layout">
+      <div class="heritage-visual reveal">
+        <img src="assets/yunjin-triptych.jpg" alt="云锦织金三联纹样：云鹤、龙纹海水江崖与蝙蝠寿桃" loading="lazy">
+        <div class="heritage-visual-caption"><strong>古纹 · 新生</strong><span>TRADITION AS A<br>LIVING LANGUAGE</span></div>
+      </div>
+      <div class="heritage-content reveal">
+        <h2 class="section-title" id="heritageTitle">锦承 · 让云锦继续生长</h2>
+        <p class="section-intro">云锦如何走向未来？答案不只是复原更多古代纹样，而是同时守护知识、培养学习者、回应当代生活，让这门技艺始终有人懂、有人学、有人用。</p>
+        <div class="heritage-paths">
+          <article class="heritage-path"><span class="no">01</span><h3>数字保护</h3><p>为织物、纹样、花本与技艺流程建立可关联的数字档案，让珍贵经验不止停留在个体记忆中。</p></article>
+          <article class="heritage-path"><span class="no">02</span><h3>活态传承</h3><p>以传承人演示、研学课程和工序拆解，让学习者理解经纬背后的判断、协作与手上功夫。</p></article>
+          <article class="heritage-path"><span class="no">03</span><h3>当代表达</h3><p>在尊重工艺逻辑的前提下进入服饰、空间与公共艺术，让传统纹样与当代设计彼此启发。</p></article>
+        </div>
+        <blockquote class="heritage-quote">“保护”让云锦不被遗忘，“传承”让技艺有人接续，“创新”让古老云霞拥有新的观看者。</blockquote>
+        <div class="heritage-actions"><a class="btn-gold" href="heritage.html">进入传承厅 <span aria-hidden="true">→</span></a><a class="btn-outline" href="collection.html">重读锦藏</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#top" class="brand"><div class="brand-seal" aria-hidden="true">锦</div><div><div class="brand-title">锦承</div><span class="brand-sub">JINCHENG · YUNJIN MUSEUM</span></div></a>
+      <p>寸锦寸金，经纬传薪。以数字展陈连接南京云锦的历史、技艺、艺术与未来。</p>
+    </div>
+    <ul class="footer-nav" aria-label="页脚导航"><li><a href="#history">锦史</a></li><li><a href="craft.html">锦艺</a></li><li><a href="collection.html">锦藏</a></li><li><a href="heritage.html">锦承</a></li><li><a href="value.html">价值</a></li></ul>
+  </div>
+  <div class="footer-bottom"><span>锦承 · 南京云锦非遗数字展馆 — 页面演示</span><span>内容参考：<a href="https://www.ihchina.cn/yunjinzhizao.html" target="_blank" rel="noopener noreferrer">中国非物质文化遗产网</a></span></div>
+</footer>
+
+<script src="assets/js/guide.js"></script>
+<script>
+(function(){
+  document.addEventListener('error',function(event){
+    var image=event.target;
+    if(!(image instanceof HTMLImageElement)||image.dataset.fallbackApplied)return;
+    image.dataset.fallbackApplied='true';
+    image.src='assets/placeholder-brocade.svg';
+    image.classList.add('is-missing');
+  },true);
+  var giltInstances=[];
+  var hero=document.querySelector('.hero');
+  var targetX=-600,targetY=-600,curX=-600,curY=-600,raf=null,lit=false;
+  function renderSpotlight(){
+    curX+=(targetX-curX)*.16;curY+=(targetY-curY)*.16;
+    hero.style.setProperty('--mx',curX.toFixed(1)+'px');hero.style.setProperty('--my',curY.toFixed(1)+'px');
+    if(Math.abs(targetX-curX)>.5||Math.abs(targetY-curY)>.5){raf=requestAnimationFrame(renderSpotlight)}else{raf=null}
+  }
+  function kickSpotlight(){if(!raf)raf=requestAnimationFrame(renderSpotlight)}
+  hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect();targetX=e.clientX-r.left;targetY=e.clientY-r.top;if(!lit){lit=true;hero.classList.add('is-lit')}kickSpotlight()});
+  hero.addEventListener('mouseleave',function(){lit=false;hero.classList.remove('is-lit');targetX=-600;targetY=-600;kickSpotlight()});
+
+  var nav=document.getElementById('navbar');
+  var menuToggle=document.getElementById('menuToggle');
+  var navLinks=document.getElementById('navLinks');
+  function closeMenu(){navLinks.classList.remove('is-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','打开导航菜单');document.body.classList.remove('menu-open')}
+  menuToggle.addEventListener('click',function(){var open=menuToggle.getAttribute('aria-expanded')==='true';if(open){closeMenu()}else{navLinks.classList.add('is-open');menuToggle.setAttribute('aria-expanded','true');menuToggle.setAttribute('aria-label','关闭导航菜单');document.body.classList.add('menu-open')}});
+  navLinks.querySelectorAll('a').forEach(function(link){link.addEventListener('click',closeMenu)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
+  window.addEventListener('resize',function(){if(window.innerWidth>992)closeMenu()});
+  window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>40)},{passive:true});
+
+  var reveals=Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  function revealVisible(){
+    var cutoff=window.innerHeight*0.96;
+    reveals=reveals.filter(function(el){
+      if(el.classList.contains('is-visible'))return false;
+      if(el.getBoundingClientRect().top<=cutoff){el.classList.add('is-visible');return false}
+      return true;
+    });
+  }
+  var revealObserver=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}})},{threshold:.05,rootMargin:'0px 0px -3% 0px'});
+  reveals.forEach(function(el){revealObserver.observe(el)});
+  var revealRaf=null;
+  window.addEventListener('scroll',function(){
+    if(!reveals.length||revealRaf)return;
+    revealRaf=requestAnimationFrame(function(){revealRaf=null;revealVisible()});
+  },{passive:true});
+  revealVisible();
+  var sectionObserver=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){navLinks.querySelectorAll('a').forEach(function(link){link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id||(entry.target.id==='collection'&&link.getAttribute('href')==='collection.html')||(entry.target.id==='craft'&&link.getAttribute('href')==='craft.html'))})}})},{rootMargin:'-25% 0px -60% 0px'});
+  ['top','history','craft','collection','heritage'].forEach(function(id){sectionObserver.observe(document.getElementById(id))});
+
+  var craftData={
+    loom:{
+      tab:'loomTab',image:'assets/loom-artisans.jpg',alt:'两位匠人在大花楼木织机上协作织造云锦',modeEn:'JACQUARD LOOM',visualTitle:'大花楼木织机',visualMeta:'TWO ARTISANS\nONE BROCADE',
+      steps:[
+        {title:'花本悬于花楼',short:'花本记录',focus:'花本',x:48,y:29,desc:'纹样先由图纸转译为花本，脚子线与耳子线记录提花次序。它像一套古老的“程序”，告诉织机哪些经线应当在某一次织造中抬起。'},
+        {title:'拽花工提经',short:'拽花提经',focus:'拽花工',x:76,y:35,desc:'拽花工高坐花楼之上，依照花本次序提起相应经线，为投梭形成开口。每一次提拉，都对应纹样中的一组信息。'},
+        {title:'织手投梭织纬',short:'投梭织纬',focus:'织手',x:20,y:74,desc:'机下织手足踏开口、手甩梭管，将彩纬或金线引入经线之间。手上的投梭与脚下的控制必须精准衔接。'},
+        {title:'打纬成锦',short:'打纬成锦',focus:'锦面',x:56,y:79,desc:'纬线引入后，经打纬紧密固定。提经、投梭、打纬不断循环，上下两人默契配合，复杂纹样才在锦面上逐寸显现。'}
+      ]
+    },
+    zhuanghua:{
+      tab:'zhuanghuaTab',image:'assets/brocade-detail.jpg',alt:'妆花云锦的龙纹、彩纬与金线细节',modeEn:'ZHUANGHUA TECHNIQUE',visualTitle:'妆花 · 挖花盘织',visualMeta:'CONTINUOUS WARP\nLOCAL WEFT',
+      steps:[
+        {title:'通经为骨',short:'通经为骨',focus:'经线',x:50,y:35,desc:'经线纵向贯通全幅，构成织物稳定的骨架。所谓“通经”，是妆花复杂变化得以展开的基础。'},
+        {title:'断纬配色',short:'断纬配色',focus:'彩纬',x:37,y:53,desc:'彩纬不必像普通纬线一样横贯全幅，而可根据花纹需要，在局部区域往返织入，因此称为“断纬”。'},
+        {title:'挖花盘织',short:'挖花盘织',focus:'挖花',x:62,y:46,desc:'织手使用小梭，在不同色区分别挖织、盘绕。彩纬沿纹样边界精细衔接，使色彩与图案获得丰富层次。'},
+        {title:'逐花异色',short:'逐花异色',focus:'异色',x:52,y:76,desc:'即使是重复的花纹单元，也可以逐一更换配色。同一种花，因纬线色彩不同而变化多端，这正是妆花难以由现代机器完整替代的原因。'}
+      ]
+    }
+  };
+  var craftState={mode:'loom',step:0,playing:false,timer:null};
+  var craftTabs=Array.from(document.querySelectorAll('.craft-tab'));
+  var craftExhibit=document.getElementById('craftExhibit');
+  var craftVisual=document.getElementById('craftVisual');
+  var craftImage=document.getElementById('craftImage');
+  var craftFocus=document.getElementById('craftFocus');
+  var craftSteps=document.getElementById('craftSteps');
+  var craftPlay=document.getElementById('craftPlay');
+  function currentCraft(){return craftData[craftState.mode]}
+  function buildCraftSteps(){
+    craftSteps.textContent='';
+    currentCraft().steps.forEach(function(step,index){
+      var li=document.createElement('li');var button=document.createElement('button');
+      button.type='button';button.className='craft-step-button';button.setAttribute('aria-current',index===craftState.step?'step':'false');
+      var number=document.createElement('span');number.textContent=String(index+1).padStart(2,'0');
+      var label=document.createElement('strong');label.textContent=step.short;label.style.fontWeight='400';
+      button.append(number,label);button.addEventListener('click',function(){stopCraft();craftState.step=index;renderCraft()});li.appendChild(button);craftSteps.appendChild(li);
+    });
+  }
+  function positionCraftFocus(){
+    var step=currentCraft().steps[craftState.step];
+    if(!craftImage.naturalWidth)return;
+    var width=craftVisual.clientWidth,height=craftVisual.clientHeight;
+    var scale=Math.max(width/craftImage.naturalWidth,height/craftImage.naturalHeight);
+    var renderedWidth=craftImage.naturalWidth*scale,renderedHeight=craftImage.naturalHeight*scale;
+    var offsetX=(width-renderedWidth)/2,offsetY=(height-renderedHeight)/2;
+    var x=Math.max(28,Math.min(width-28,offsetX+renderedWidth*step.x/100));
+    var y=Math.max(54,Math.min(height-86,offsetY+renderedHeight*step.y/100));
+    craftFocus.style.left=x+'px';craftFocus.style.top=y+'px';
+    craftFocus.classList.toggle('label-left',x>width*.62);
+  }
+  function renderCraft(){
+    var craft=currentCraft(),step=craft.steps[craftState.step];
+    craftVisual.dataset.mode=craftState.mode;craftImage.src=craft.image;craftImage.alt=craft.alt;
+    document.getElementById('craftModeEn').textContent=craft.modeEn;document.getElementById('craftVisualTitle').textContent=craft.visualTitle;
+    document.getElementById('craftVisualMeta').textContent=craft.visualMeta;document.getElementById('craftStepNo').textContent='STEP '+String(craftState.step+1).padStart(2,'0')+' / 04';
+    document.getElementById('craftStepTitle').textContent=step.title;document.getElementById('craftDescription').textContent=step.desc;
+    document.getElementById('craftProgress').style.width=((craftState.step+1)/craft.steps.length*100)+'%';
+    document.getElementById('craftFocusLabel').textContent=step.focus;positionCraftFocus();
+    Array.from(craftSteps.children).forEach(function(li,index){li.firstChild.setAttribute('aria-current',index===craftState.step?'step':'false')});
+    craftVisual.classList.remove('is-weaving');void craftVisual.offsetWidth;craftVisual.classList.add('is-weaving');
+  }
+  function stopCraft(){craftState.playing=false;clearInterval(craftState.timer);craftState.timer=null;craftPlay.textContent='自动演示';craftPlay.setAttribute('aria-pressed','false')}
+  function selectCraftMode(mode,focusTab){
+    stopCraft();craftState.mode=mode;craftState.step=0;
+    craftTabs.forEach(function(tab){var selected=tab.dataset.mode===mode;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;if(selected)craftExhibit.setAttribute('aria-labelledby',tab.id)});
+    buildCraftSteps();renderCraft();giltInstances.forEach(function(g){g.sync()});if(focusTab)document.getElementById(currentCraft().tab).focus();
+  }
+  craftTabs.forEach(function(tab,index){
+    tab.addEventListener('click',function(){selectCraftMode(tab.dataset.mode,false)});
+    tab.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var next=craftTabs[(index+1)%craftTabs.length];selectCraftMode(next.dataset.mode,true)}});
+  });
+  document.getElementById('craftPrev').addEventListener('click',function(){stopCraft();craftState.step=(craftState.step-1+4)%4;renderCraft()});
+  document.getElementById('craftNext').addEventListener('click',function(){stopCraft();craftState.step=(craftState.step+1)%4;renderCraft()});
+  document.getElementById('craftReset').addEventListener('click',function(){stopCraft();craftState.step=0;renderCraft()});
+  craftPlay.addEventListener('click',function(){
+    if(craftState.playing){stopCraft();return}
+    craftState.playing=true;craftPlay.textContent='暂停演示';craftPlay.setAttribute('aria-pressed','true');
+    craftState.timer=setInterval(function(){craftState.step=(craftState.step+1)%4;renderCraft()},3600);
+  });
+  buildCraftSteps();renderCraft();
+  craftImage.addEventListener('load',positionCraftFocus);
+  if('ResizeObserver' in window){new ResizeObserver(positionCraftFocus).observe(craftVisual)}else{window.addEventListener('resize',positionCraftFocus)}
+
+  var collectionData=[
+    {id:'YJ-ZH-001',title:'黄地妆花龙纹华盖',category:'妆花 · ZHUANGHUA',era:'明',type:'妆花',material:'蚕丝、金线',craft:'妆花、织金',motif:'龙纹、莲花、云气',image:'assets/dragon-canopy.jpg',position:'center',summary:'黄地之上，龙纹与莲花交错铺陈，四周云气与龙纹层层呼应。浓艳色彩由金线收束，呈现明代妆花织物饱满而庄严的秩序。',value:'妆花的价值不只在“华丽”，更在于彩纬可以依纹配色、局部盘织，使同一件作品拥有近乎绘画般的层次。'},
+    {id:'YJ-ZH-002',title:'黄地妆花织金龙纹袍料',category:'妆花 / 织金 · BROCADE',era:'清',type:'妆花 / 织金',material:'蚕丝、金线',craft:'妆花、织金、逐花异色',motif:'云龙、宝珠、海水江崖',image:'assets/dragon-robe.jpg',position:'center 38%',summary:'袍料以黄地为基调，正龙、行龙与云气错落布局，下幅海水江崖收束全局。纹样既服务于衣料结构，也形成庄严、连续的视觉节奏。',value:'它将织造的精密与宫廷纹样的秩序合为一体：金线塑造龙的体量，彩纬铺开云水层次，展示云锦材料、工艺与象征意义的高度统一。'},
+    {id:'YJ-ZJ-003',title:'金地云龙纹锦',category:'织金 · ZHIJIN',era:'近现代',type:'织金',material:'蚕丝、金线',craft:'织金',motif:'正面龙、云气、花卉',image:'assets/brocade-detail.jpg',position:'center',summary:'正面龙居于视觉中心，金线勾勒鳞甲与须发，彩色云气和花卉穿插其间。近观可见经纬交织形成的细密肌理，远观则呈现完整的金光体量。',value:'织金之美来自材料与组织的共同作用。光线掠过锦面时，金线随观看角度变化明暗，使静态织物拥有流动的光泽。'},
+    {id:'YJ-GJ-004',title:'云鹤纹补服（纹样复原）',category:'补服纹样 · RANK BADGE',era:'清制式 · 数字复原',type:'补服纹样',material:'蚕丝、金线',craft:'妆花、织金',motif:'仙鹤、祥云',image:'assets/crane-badge.jpg',position:'center 48%',summary:'鹤纹舒展于层层祥云之间，金线云纹围绕白色羽翅形成明暗对照。数字复原让补服纹样的构图、配色与服装位置可以被整体观察。',value:'补服纹样既是装饰，也是一种视觉秩序。鹤所承载的高雅与长寿寓意，和补服制度中的身份表达相互交织，体现云锦“图必有意，意必吉祥”的传统。'}
+  ];
+  var collectionIndex=0,collectionItems=Array.from(document.querySelectorAll('.collection-item'));
+  var recordImage=document.getElementById('recordImage');
+  function selectCollection(index){
+    collectionIndex=(index+collectionData.length)%collectionData.length;var item=collectionData[collectionIndex];
+    collectionItems.forEach(function(button,i){button.setAttribute('aria-pressed',String(i===collectionIndex))});
+    recordImage.classList.add('is-changing');
+    document.getElementById('recordCategory').textContent=item.category;document.getElementById('recordTitle').textContent=item.title;
+    document.getElementById('recordSummary').textContent=item.summary;document.getElementById('metaId').textContent=item.id;
+    document.getElementById('metaEra').textContent=item.era;document.getElementById('metaType').textContent=item.type;
+    document.getElementById('metaMaterial').textContent=item.material;document.getElementById('metaCraft').textContent=item.craft;
+    document.getElementById('metaMotif').textContent=item.motif;document.getElementById('recordValue').textContent=item.value;
+    document.getElementById('recordBadge').textContent='DIGITAL OBJECT · '+String(collectionIndex+1).padStart(3,'0');
+    document.getElementById('recordCount').textContent=String(collectionIndex+1).padStart(2,'0')+' / 04';
+    recordImage.src=item.image;recordImage.alt=item.title+'数字展示图';recordImage.style.objectPosition=item.position;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){recordImage.classList.remove('is-changing')})});
+  }
+  collectionItems.forEach(function(button){button.addEventListener('click',function(){selectCollection(Number(button.dataset.index))})});
+  document.getElementById('recordPrev').addEventListener('click',function(){selectCollection(collectionIndex-1)});
+  document.getElementById('recordNext').addEventListener('click',function(){selectCollection(collectionIndex+1)});
+
+  /* 金丝流光可调参数：GILT_SPEED 跟随速度、GILT_FADE 淡出速度、下方各实例 maxTilt 倾斜幅度 */
+  var GILT_SPEED=.14,GILT_FADE=.1;
+  function createGilt(config){
+    var el=config.el,surface=config.surface,tiltEl=config.tilt||null,maxTilt=config.maxTilt||0;
+    surface.classList.add('gilt-surface');
+    var light=document.createElement('div');light.className='gilt-light';light.setAttribute('aria-hidden','true');surface.appendChild(light);
+    var glint=document.createElement('div');glint.className='gilt-glint';glint.setAttribute('aria-hidden','true');
+    var core=document.createElement('div');core.className='gilt-glint-core';glint.appendChild(core);surface.appendChild(glint);
+    var s={x:.5,y:.5,o:0,a:0,g:1,rx:0,ry:0},t={x:.5,y:.5,o:0,a:0,g:1,rx:0,ry:0},raf=null,inside=false;
+    function apply(){
+      surface.style.setProperty('--gilt-x',(s.x*100).toFixed(2)+'%');
+      surface.style.setProperty('--gilt-y',(s.y*100).toFixed(2)+'%');
+      surface.style.setProperty('--gilt-o',s.o.toFixed(3));
+      surface.style.setProperty('--gilt-a',s.a.toFixed(1)+'deg');
+      surface.style.setProperty('--gilt-g',s.g.toFixed(3));
+      if(tiltEl){tiltEl.style.setProperty('--gilt-rx',s.rx.toFixed(2)+'deg');tiltEl.style.setProperty('--gilt-ry',s.ry.toFixed(2)+'deg')}
+    }
+    function tick(){
+      var k=GILT_SPEED;
+      s.x+=(t.x-s.x)*k;s.y+=(t.y-s.y)*k;s.o+=(t.o-s.o)*GILT_FADE;s.g+=(t.g-s.g)*k;
+      s.rx+=(t.rx-s.rx)*k;s.ry+=(t.ry-s.ry)*k;
+      var da=((t.a-s.a+540)%360)-180;s.a+=da*k;
+      apply();
+      var settled=Math.abs(t.x-s.x)<.002&&Math.abs(t.y-s.y)<.002&&Math.abs(t.o-s.o)<.004&&Math.abs(t.rx-s.rx)<.03&&Math.abs(t.ry-s.ry)<.03&&Math.abs(da)<.3;
+      if(!settled){raf=requestAnimationFrame(tick);return}
+      raf=null;
+      if(!inside){s.o=0;s.rx=0;s.ry=0;apply();el.classList.remove('is-gilt')}
+    }
+    function kick(){if(!raf)raf=requestAnimationFrame(tick)}
+    function leave(){inside=false;t.o=0;t.rx=0;t.ry=0;kick()}
+    function onMove(e){
+      if(e.pointerType==='touch')return;
+      if(config.gate&&!config.gate()){if(inside)leave();return}
+      var r=el.getBoundingClientRect();
+      var nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height;
+      if(nx<0||nx>1||ny<0||ny>1){if(inside)leave();return}
+      if(!inside){inside=true;el.classList.add('is-gilt')}
+      t.x=nx;t.y=ny;t.o=1;
+      var dx=nx-.5,dy=ny-.5;
+      t.a=Math.atan2(dy,dx)*180/Math.PI;
+      t.g=.62+.38*Math.abs(Math.cos(2*t.a*Math.PI/180));
+      if(tiltEl){t.ry=dx*2*maxTilt;t.rx=-dy*2*maxTilt}
+      kick();
+    }
+    el.addEventListener('pointermove',onMove);
+    el.addEventListener('pointerleave',leave);
+    el.addEventListener('pointercancel',leave);
+    return {sync:function(){if(config.gate&&!config.gate()&&inside)leave()}};
+  }
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var heroArtwork=document.querySelector('.hero-artwork');
+    giltInstances.push(createGilt({el:heroArtwork,surface:heroArtwork.querySelector('.hero-artwork-inner'),tilt:heroArtwork,maxTilt:2.2}));
+    var recordVisual=document.querySelector('.record-visual');
+    giltInstances.push(createGilt({el:recordVisual,surface:recordVisual,tilt:recordVisual,maxTilt:1.6}));
+    giltInstances.push(createGilt({el:craftVisual,surface:craftVisual,gate:function(){return craftVisual.dataset.mode==='zhuanghua'}}));
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">云锦暗调占位图</title>
+  <desc id="desc">深色织物背景与金色几何云纹示意</desc>
+  <rect width="1200" height="800" fill="#11151b"/>
+  <g fill="none" stroke="#b6924e" stroke-opacity=".28" stroke-width="2">
+    <path d="M0 120h1200M0 680h1200M120 0v800M1080 0v800"/>
+    <path d="M180 400c0-120 90-210 210-210s210 90 210 210-90 210-210 210S180 520 180 400Zm120 0c0 50 40 90 90 90s90-40 90-90-40-90-90-90-90 40-90 90Z"/>
+    <path d="M600 400c0-120 90-210 210-210s210 90 210 210-90 210-210 210-210-90-210-210Zm120 0c0 50 40 90 90 90s90-40 90-90-40-90-90-90-90 40-90 90Z"/>
+    <path d="M0 400h120M1080 400h120M390 400h420M600 120v80M600 600v80"/>
+    <path d="m330 210 60 60m420 260 60 60m0-380-60 60M390 530l-60 60"/>
+  </g>
+  <g fill="#b6924e" fill-opacity=".12">
+    <circle cx="390" cy="400" r="210"/><circle cx="810" cy="400" r="210"/>
+  </g>
+</svg>
