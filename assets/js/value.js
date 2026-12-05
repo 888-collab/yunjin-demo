@@ -5,25 +5,81 @@
     var stage=document.getElementById('compareStage');
     if(!stage)return;
     var reset=document.getElementById('compareReset');
+    var reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* better-motion 拖拽规范：关闭 dragMomentum，限制两端 dragConstraints，dragElastic=0.05，松手 spring(0.3s, bounce:0) 停靠 */
+    var dragConfig={dragMomentum:false,dragConstraints:{min:0,max:100},dragElastic:0.05,snapPoints:[0,25,50,75,100],springDuration:300,springBounce:0};
     var split=50;
     var dragging=false;
+    var springRaf=null;
 
-    function render(){
-      split=Math.max(0,Math.min(100,split));
-      stage.style.setProperty('--split',split.toFixed(2)+'%');
-      stage.setAttribute('aria-valuenow',String(Math.round(split)));
-      stage.setAttribute('aria-valuetext','传统纹样显示 '+Math.round(100-split)+'%，当代转译显示 '+Math.round(split)+'%');
+    function stopSpring(){
+      if(springRaf){cancelAnimationFrame(springRaf);springRaf=null}
+      stage.classList.remove('is-settling');
+    }
+
+    function applyElastic(raw){
+      if(raw<dragConfig.dragConstraints.min){
+        return dragConfig.dragConstraints.min+(raw-dragConfig.dragConstraints.min)*dragConfig.dragElastic;
+      }
+      if(raw>dragConfig.dragConstraints.max){
+        return dragConfig.dragConstraints.max+(raw-dragConfig.dragConstraints.max)*dragConfig.dragElastic;
+      }
+      return raw;
+    }
+
+    function render(value){
+      var v=value!==undefined?value:split;
+      var clamped=Math.max(0,Math.min(100,v));
+      stage.style.setProperty('--split',v.toFixed(2)+'%');
+      stage.setAttribute('aria-valuenow',String(Math.round(clamped)));
+      stage.setAttribute('aria-valuetext','传统纹样显示 '+Math.round(100-clamped)+'%，当代转译显示 '+Math.round(clamped)+'%');
+    }
+
+    function nearestSnap(val){
+      var clamped=Math.max(0,Math.min(100,val));
+      var best=dragConfig.snapPoints[0],dist=Infinity;
+      for(var i=0;i<dragConfig.snapPoints.length;i++){
+        var d=Math.abs(dragConfig.snapPoints[i]-clamped);
+        if(d<dist){dist=d;best=dragConfig.snapPoints[i]}
+      }
+      return best;
+    }
+
+    function springTo(target){
+      stopSpring();
+      var start=split;
+      if(reducedMotion||Math.abs(target-start)<0.05){
+        split=target;render(split);return;
+      }
+      stage.classList.add('is-settling');
+      var t0=performance.now(),dur=dragConfig.springDuration;
+      function step(now){
+        var p=Math.min(1,(now-t0)/dur);
+        /* 临界阻尼弹簧 (bounce: 0): 1 - (1 + k*p)*e^(-k*p)，并在 p=1 精确收敛到 1 */
+        var k=6.5;
+        var norm=1-(1+k*p)*Math.exp(-k*p);
+        var normEnd=1-(1+k)*Math.exp(-k);
+        var eased=p>=1?1:norm/normEnd;
+        split=start+(target-start)*eased;
+        render(split);
+        if(p<1){springRaf=requestAnimationFrame(step)}
+        else{split=target;render(split);springRaf=null;stage.classList.remove('is-settling')}
+      }
+      springRaf=requestAnimationFrame(step);
     }
 
     function updateFromPointer(event){
       var rect=stage.getBoundingClientRect();
-      split=(event.clientX-rect.left)/rect.width*100;
-      render();
+      var raw=(event.clientX-rect.left)/rect.width*100;
+      split=applyElastic(raw);
+      render(split);
     }
 
     stage.addEventListener('pointerdown',function(event){
       if(event.button!==0)return;
+      stopSpring();
       dragging=true;
+      stage.classList.add('is-dragging');
       stage.setPointerCapture(event.pointerId);
       updateFromPointer(event);
     });
@@ -34,22 +90,30 @@
     function endDrag(event){
       if(!dragging)return;
       dragging=false;
+      stage.classList.remove('is-dragging');
       if(stage.hasPointerCapture(event.pointerId))stage.releasePointerCapture(event.pointerId);
+      springTo(nearestSnap(split));
     }
     stage.addEventListener('pointerup',endDrag);
     stage.addEventListener('pointercancel',endDrag);
     stage.addEventListener('keydown',function(event){
       var key=event.key;
-      if(key==='ArrowLeft'||key==='ArrowDown')split-=2;
-      else if(key==='ArrowRight'||key==='ArrowUp')split+=2;
+      if(key==='ArrowLeft'||key==='ArrowDown')split=Math.max(0,split-5);
+      else if(key==='ArrowRight'||key==='ArrowUp')split=Math.min(100,split+5);
       else if(key==='Home')split=0;
       else if(key==='End')split=100;
       else return;
       event.preventDefault();
-      render();
+      stopSpring();
+      render(split);
     });
-    reset.addEventListener('click',function(){split=50;render();stage.focus()});
-    render();
+    reset.addEventListener('click',function(){
+      stopSpring();
+      split=50;
+      render(50);
+      stage.focus();
+    });
+    render(50);
   }
 
   function initKeepsake(){

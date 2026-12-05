@@ -22,7 +22,7 @@
 <main class="page-main" id="main">
   <nav class="breadcrumb" aria-label="面包屑"><div class="container"><a href="index.html">首页</a><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="m3 2 3 3-3 3" stroke="currentColor"/></svg><a href="collection.html">藏品厅</a><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="m3 2 3 3-3 3" stroke="currentColor"/></svg><span aria-current="page">织金妆花与材质美学</span></div></nav>
   <section class="detail-hero" aria-labelledby="materialTitle">
-    <div class="hero-backdrop" data-gilt><img src="assets/brocade-detail.jpg" alt="金地云龙纹云锦的金线、彩纬与织物肌理" fetchpriority="high" decoding="async"></div><div class="hero-lines" aria-hidden="true"></div>
+    <div class="hero-backdrop" data-gilt><img src="assets/wikimedia/met-dt8595.jpg" alt="古代织金多龙祥云纹织锦的金线、彩纬与织物肌理" fetchpriority="high" decoding="async"></div><div class="hero-lines" aria-hidden="true"></div>
     <div class="hero-content-wrap"><div class="container hero-grid">
       <div><p class="eyebrow">Exhibition 03 · Gold &amp; Silk</p><h1 class="hero-title" id="materialTitle">织金妆花与<br>材质美学<span>THE LIGHT INSIDE A THREAD</span></h1><p class="hero-lede">云锦的华美不是一种颜色，而是一套材料与组织的关系。金线决定光泽的锋芒，丝线决定锦面的温度，而妆花让色彩获得最大的自由。</p></div>
       <aside class="hero-aside"><strong>四品种 · 四材质 · 一束光</strong>从库缎、库锦、织金到妆花，理解工艺层级；再进入圆金线、扁金线、孔雀羽线与蚕丝绒线的微观世界。<div class="tag-row"><span class="tag">库缎</span><span class="tag">库锦</span><span class="tag">织金</span><span class="tag">妆花</span></div></aside>
@@ -39,7 +39,7 @@
           <button class="category-card" type="button" data-category="kujin" aria-pressed="false"><span class="no">04 / KUJIN</span><h3>库锦</h3><p>彩纬与金线结合，端庄而华丽。</p></button>
         </div>
         <div class="category-showcase" aria-live="polite">
-          <div class="category-visual" data-gilt><img id="categoryImage" src="assets/dragon-robe.jpg" alt="妆花云锦龙纹袍料" loading="lazy" decoding="async"><span class="visual-label" id="categoryLabel">妆花 · ZHUANGHUA</span></div>
+          <div class="category-visual" data-gilt><img id="categoryImage" src="assets/wikimedia/met-phoenix-robe.jpg" alt="清代红缎彩绣双凤牡丹纹宫衣" loading="lazy" decoding="async"><span class="visual-label" id="categoryLabel">妆花 · ZHUANGHUA</span></div>
           <div class="category-copy"><span class="panel-kicker" id="categoryEn">THE PINNACLE OF YUNJIN CRAFT</span><h3 id="categoryName">妆花</h3><p id="categoryDescription"></p><dl class="category-stats"><div><dt>工艺地位</dt><dd id="statCraft"></dd></div><div><dt>色彩特征</dt><dd id="statColor"></dd></div><div><dt>组织结构</dt><dd id="statStructure"></dd></div></dl><div class="craft-sequence" id="craftSequence" aria-label="代表工序"></div></div>
         </div>
       </div>
@@ -50,7 +50,7 @@
       <header class="section-heading reveal"><div><p class="eyebrow">02 · Material Microscope</p><h2 class="section-title" id="microTitle">一根线，如何照亮一片锦</h2><p class="section-intro">切换四种核心材质，比较光泽、工艺来源与视觉微距特征。材质视窗为数字显微示意；鼠标掠过锦面，可叠加观察真实金线流光。</p></div><span class="chapter-no" aria-hidden="true">02</span></header>
       <div class="material-lab reveal">
         <div class="material-stage" id="materialStage" data-material="round" data-gilt>
-          <img class="material-photo" src="assets/brocade-detail.jpg" alt="云锦金线与丝线交织的微观肌理" loading="lazy" decoding="async">
+          <img class="material-photo" src="assets/wikimedia/met-dt8595.jpg" alt="古代织金多龙祥云纹织锦的金线与丝线交织微观肌理" loading="lazy" decoding="async">
           <div class="macro-fibers" id="macroFibers" aria-hidden="true"></div>
           <div class="material-caption"><strong id="macroTitle">圆金线</strong><span>DIGITAL MICROGRAPH<br>数字显微示意</span></div>
         </div>
@@ -76,10 +76,10 @@
 (function(){
   'use strict';
   var categories={
-    zhuanghua:{name:'妆花',en:'THE PINNACLE OF YUNJIN CRAFT',label:'妆花 · ZHUANGHUA',image:'assets/dragon-robe.jpg',alt:'妆花云锦龙纹袍料',description:'妆花以通经断纬、挖花盘织和逐花异色见长。彩纬可以依花纹需要在局部往返织入，因此同一件织物能够获得丰富的色彩层次与近乎绘画的表现力，是云锦工艺复杂程度的代表。',craft:'最高工艺',color:'逐花异色',structure:'通经断纬',sequence:['挑花结本','拽花提经','挖花盘织','打纬成锦']},
-    zhijin:{name:'织金',en:'GOLD THREAD AS ORNAMENT',label:'织金 · ZHIJIN',image:'assets/brocade-detail.jpg',alt:'金地云龙纹织金云锦',description:'织金以金线参与显花，通过缎地、金地与彩色纹样的组织变化形成华丽效果。金线随观察角度改变明暗，使图案在端庄的构图中拥有流动的光泽。',craft:'金线显花',color:'金彩交映',structure:'金线局部或满地组织',sequence:['配金线','设计花本','投梭织纬','打纬成锦']},
-    kuduan:{name:'库缎',en:'THE BEAUTY OF SATIN GROUND',label:'库缎 · KUDUAN',image:'assets/crane-badge.jpg',alt:'深色缎地仙鹤纹库缎风格织物',description:'库缎以缎纹组织为基本骨架，讲究花地与底色的明暗关系。纹样往往含蓄地隐藏在缎地光泽中，远观庄重，近看才能发现细致变化。',craft:'素雅含蓄',color:'同色系暗花',structure:'缎纹组织为地',sequence:['整理经线','设计暗纹','投梭织纬','打纬成锦']},
-    kujin:{name:'库锦',en:'COLOUR WOVEN WITH GOLD',label:'库锦 · KUJIN',image:'assets/dragon-canopy.jpg',alt:'彩纬与金线结合的库锦风格云锦华盖',description:'库锦以彩纬或金线显花，兼具多彩与织金的装饰效果。它在华贵中保持纹样比例的清晰，是理解云锦色彩与金属光泽如何共同构图的重要品类。',craft:'多彩华贵',color:'彩纬显花',structure:'彩纬与金线结合',sequence:['配色设计','制备花本','局部挖织','打纬成锦']}
+    zhuanghua:{name:'妆花',en:'THE PINNACLE OF YUNJIN CRAFT',label:'妆花 · ZHUANGHUA',image:'assets/wikimedia/met-phoenix-robe.jpg',alt:'清代红缎彩绣双凤牡丹纹宫衣',description:'妆花以通经断纬、挖花盘织和逐花异色见长。彩纬可以依花纹需要在局部往返织入，因此同一件织物能够获得丰富的色彩层次与近乎绘画的表现力，是云锦工艺复杂程度的代表。',craft:'最高工艺',color:'逐花异色',structure:'通经断纬',sequence:['挑花结本','拽花提经','挖花盘织','打纬成锦']},
+    zhijin:{name:'织金',en:'GOLD THREAD AS ORNAMENT',label:'织金 · ZHIJIN',image:'assets/wikimedia/met-dt8595.jpg',alt:'棕紫底织金多龙祥云纹古董织锦残片',description:'织金以金线参与显花，通过缎地、金地与彩色纹样的组织变化形成华丽效果。金线随观察角度改变明暗，使图案在端庄的构图中拥有流动的光泽。',craft:'金线显花',color:'金彩交映',structure:'金线局部或满地组织',sequence:['配金线','设计花本','投梭织纬','打纬成锦']},
+    kuduan:{name:'库缎',en:'THE BEAUTY OF SATIN GROUND',label:'库缎 · KUDUAN',image:'assets/wikimedia/met-damask-3-crop.jpg',alt:'明清黑褐暗花云纹团寿字暗花缎残片',description:'库缎以缎纹组织为基本骨架，讲究花地与底色的明暗关系。纹样往往含蓄地隐藏在缎地光泽中，远观庄重，近看才能发现细致变化。',craft:'素雅含蓄',color:'同色系暗花',structure:'缎纹组织为地',sequence:['整理经线','设计暗纹','投梭织纬','打纬成锦']},
+    kujin:{name:'库锦',en:'COLOUR WOVEN WITH GOLD',label:'库锦 · KUJIN',image:'assets/wikimedia/met-46-crop.jpg',alt:'金棕底古代织锦纹样画片',description:'库锦以彩纬或金线显花，兼具多彩与织金的装饰效果。它在华贵中保持纹样比例的清晰，是理解云锦色彩与金属光泽如何共同构图的重要品类。',craft:'多彩华贵',color:'彩纬显花',structure:'彩纬与金线结合',sequence:['配色设计','制备花本','局部挖织','打纬成锦']}
   };
   var categoryButtons=Array.from(document.querySelectorAll('.category-card'));
   var categoryImage=document.getElementById('categoryImage');

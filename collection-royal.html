@@ -38,8 +38,8 @@
           <button class="hotspot" type="button" data-hotspot="cloud" aria-label="观察云纹" aria-pressed="false">03</button>
           <button class="hotspot" type="button" data-hotspot="sea" aria-label="观察海水江崖" aria-pressed="false">02</button>
           <button class="hotspot" type="button" data-hotspot="crane" aria-label="观察仙鹤补子" aria-pressed="false" hidden>04</button>
-          <div class="zoom-lens" id="zoomLens" aria-hidden="true"></div>
-          <div class="viewport-hint" id="viewportHelp"><span><strong>放大镜</strong> · 悬停 / 拖动 / 方向键</span><span>+ / − 调整倍率</span></div>
+          <div class="zoom-lens" id="zoomLens" aria-hidden="true"><div class="zoom-lens-canvas" id="zoomLensCanvas"></div></div>
+          <div class="viewport-hint" id="viewportHelp"><span><strong>放大镜</strong> · 悬停 / 拖动 / 方向键</span><span class="zoom-controls"><button class="zoom-step" id="zoomOut" type="button" aria-label="减小放大倍率">−</button><output id="zoomReadout" aria-live="polite">2.4×</output><button class="zoom-step" id="zoomIn" type="button" aria-label="增大放大倍率">+</button></span></div>
         </div>
         <aside class="motif-panel" aria-label="纹样文化寓意">
           <span class="panel-kicker">SYNCHRONIZED NOTES</span><h3 id="motifTitle">龙纹</h3><p id="motifDescription">龙是宫廷纹样中最具辨识度的形象。金线塑造鳞甲、须发与爪部的体量，彩纬则补足云气层次，使威仪与华美同时成立。</p>
@@ -81,16 +81,20 @@
   var viewport=document.getElementById('royalViewport');
   var image=document.getElementById('royalImage');
   var lens=document.getElementById('zoomLens');
+  var lensCanvas=document.getElementById('zoomLensCanvas');
+  var zoomOutBtn=document.getElementById('zoomOut');
+  var zoomInBtn=document.getElementById('zoomIn');
+  var zoomReadout=document.getElementById('zoomReadout');
   var motifTitle=document.getElementById('motifTitle');
   var motifDescription=document.getElementById('motifDescription');
   var motifButtons=Array.from(document.querySelectorAll('[data-motif]'));
   var hotspots=Array.from(document.querySelectorAll('[data-hotspot]'));
   var zoom=2.4,lensPoint={x:0,y:0},lensInitialized=false,activeMotif='dragon',dragging=false;
   var motifs={
-    dragon:{title:'龙纹',description:'龙是宫廷纹样中最具辨识度的形象。金线塑造鳞甲、须发与爪部的体量，彩纬则补足云气层次，使威仪与华美同时成立。',image:'assets/dragon-robe.jpg',alt:'黄地妆花织金龙纹袍料细节',x:.51,y:.38},
-    sea:{title:'海水江崖',description:'海水以层叠波纹向前铺展，江崖在山脚收束。它既衬托龙纹的气势，也以“江山”意象寄托稳固、长久的祝愿。',image:'assets/dragon-robe.jpg',alt:'龙纹袍料下幅的海水江崖细节',x:.5,y:.88},
-    cloud:{title:'云纹',description:'如意云头以回旋曲线连接，围绕龙身与空隙形成流动节奏。云纹既是祥瑞符号，也让严密构图中保留轻盈的呼吸。',image:'assets/dragon-robe.jpg',alt:'龙纹袍料上的彩色祥云细节',x:.15,y:.18},
-    crane:{title:'仙鹤补子',description:'仙鹤是清代文官一品补服的典型标识。白羽、金云与深色锦地相互映衬，将身份等级与清雅、长寿的文化寓意结合在一起。',image:'assets/crane-badge.jpg',alt:'仙鹤与金色祥云组成的补服纹样',x:.5,y:.52}
+    dragon:{title:'龙纹',description:'龙是宫廷纹样中最具辨识度的形象。金线塑造鳞甲、须发与爪部的体量，彩纬则补足云气层次，使威仪与华美同时成立。',image:'assets/dragon-robe.jpg',alt:'黄地妆花织金龙纹袍料细节',x:.51,y:.38,hotspot:{x:.51,y:.38}},
+    sea:{title:'海水江崖',description:'海水以层叠波纹向前铺展，江崖在山脚收束。它既衬托龙纹的气势，也以“江山”意象寄托稳固、长久的祝愿。',image:'assets/royal-sea-cliff.jpg',alt:'龙纹袍料下幅的海水江崖细节',x:.5,y:.52,hotspot:{x:.5,y:.84}},
+    cloud:{title:'云纹',description:'如意云头以回旋曲线连接，围绕龙身与空隙形成流动节奏。云纹既是祥瑞符号，也让严密构图中保留轻盈的呼吸。',image:'assets/royal-cloud-detail.jpg',alt:'龙纹袍料上的彩色祥云细节',x:.5,y:.48,hotspot:{x:.2,y:.22}},
+    crane:{title:'仙鹤补子',description:'仙鹤是清代文官一品补服的典型标识。白羽、金云与深色锦地相互映衬，将身份等级与清雅、长寿的文化寓意结合在一起。',image:'assets/crane-badge.jpg',alt:'仙鹤与金色祥云组成的补服纹样',x:.5,y:.52,hotspot:{x:.5,y:.52}}
   };
   function objectOffset(value,overflow){
     if(!value||value==='center')return overflow/2;
@@ -110,10 +114,25 @@
   }
   function motifPoint(key){
     var m=motifs[key],g=geometry();if(!g)return null;
-    return {x:Math.max(20,Math.min(viewport.clientWidth-20,g.ox+image.naturalWidth*m.x*g.scale)),y:Math.max(20,Math.min(viewport.clientHeight-20,g.oy+image.naturalHeight*m.y*g.scale))};
+    var isFullRobe=image.getAttribute('src')==='assets/dragon-robe.jpg';
+    var coord=isFullRobe?m.hotspot:m;
+    return {x:Math.max(24,Math.min(viewport.clientWidth-24,g.ox+image.naturalWidth*coord.x*g.scale)),y:Math.max(24,Math.min(viewport.clientHeight-54,g.oy+image.naturalHeight*coord.y*g.scale))};
   }
   function renderHotspots(){
-    hotspots.forEach(function(button){var key=button.dataset.hotspot,m=motifs[key],p=motifPoint(key);button.hidden=m.image!==image.getAttribute('src');if(p&&!button.hidden){button.style.left=p.x+'px';button.style.top=p.y+'px'}});
+    var currentSrc=image.getAttribute('src');
+    var isFullRobe=currentSrc==='assets/dragon-robe.jpg';
+    hotspots.forEach(function(button){
+      var key=button.dataset.hotspot,m=motifs[key],p=motifPoint(key);
+      var show=(isFullRobe&&key!=='crane')||(m.image===currentSrc);
+      button.hidden=!show;
+      if(p&&show){button.style.left=p.x+'px';button.style.top=p.y+'px'}
+    });
+  }
+  function updateZoomUI(){
+    lens.style.setProperty('--lens-zoom',zoom.toFixed(2));
+    if(zoomReadout)zoomReadout.textContent=zoom.toFixed(1)+'×';
+    if(zoomOutBtn)zoomOutBtn.disabled=zoom<=1.6;
+    if(zoomInBtn)zoomInBtn.disabled=zoom>=4;
   }
   function showLens(x,y){
     var g=geometry();if(!g)return;
@@ -123,31 +142,72 @@
     var minX=Math.min(w/2,vw/2),maxX=Math.max(vw-w/2,vw/2);
     var minY=Math.min(h/2,vh/2),maxY=Math.max(vh-h/2,vh/2);
     x=Math.max(minX,Math.min(maxX,x));y=Math.max(minY,Math.min(maxY,y));
-    lensPoint={x:x,y:y};lensInitialized=true;lens.style.left=(x-w/2)+'px';lens.style.top=(y-h/2)+'px';
-    lens.style.backgroundImage='url("'+(image.currentSrc||image.src)+'")';
-    lens.style.backgroundSize=(g.w*zoom)+'px '+(g.h*zoom)+'px';
-    lens.style.backgroundPosition=(w/2-(x-g.ox)*zoom)+'px '+(h/2-(y-g.oy)*zoom)+'px';
+    lensPoint={x:x,y:y};lensInitialized=true;
+    lens.style.setProperty('--lx',x.toFixed(1)+'px');
+    lens.style.setProperty('--ly',y.toFixed(1)+'px');
+    updateZoomUI();
+    lensCanvas.style.backgroundImage='url("'+(image.currentSrc||image.src)+'")';
+    lensCanvas.style.backgroundSize=g.w.toFixed(2)+'px '+g.h.toFixed(2)+'px';
+    lensCanvas.style.backgroundPosition=(w/2-(x-g.ox)).toFixed(2)+'px '+(h/2-(y-g.oy)).toFixed(2)+'px';
   }
-  function setActive(key,recenter){
+  function updateNotesOnly(key){
     activeMotif=key;var m=motifs[key];
     motifTitle.textContent=m.title;motifDescription.textContent=m.description;
     motifButtons.forEach(function(button){button.setAttribute('aria-pressed',String(button.dataset.motif===key))});
     hotspots.forEach(function(button){button.setAttribute('aria-pressed',String(button.dataset.hotspot===key))});
-    if(image.getAttribute('src')!==m.image){
-      image.classList.add('is-changing');image.src=m.image;image.alt=m.alt;
-      image.addEventListener('load',function(){image.classList.remove('is-changing');renderHotspots();if(recenter){var p=motifPoint(key);if(p)showLens(p.x,p.y)}},{once:true});
-    }else if(recenter){var p=motifPoint(key);if(p)showLens(p.x,p.y)}
+  }
+  function setActive(key,recenter,switchImage){
+    var m=motifs[key];
+    updateNotesOnly(key);
+    var shouldSwitch=switchImage!==false&&image.getAttribute('src')!==m.image;
+    if(shouldSwitch){
+      image.classList.add('is-changing');
+      var finishLoad=function(){
+        image.classList.remove('is-changing');
+        renderHotspots();
+        if(recenter){var p=motifPoint(key);if(p)showLens(p.x,p.y)}
+      };
+      image.addEventListener('load',finishLoad,{once:true});
+      image.addEventListener('error',finishLoad,{once:true});
+      image.src=m.image;image.alt=m.alt;
+      if(image.complete&&image.naturalWidth>0){requestAnimationFrame(finishLoad)}
+    }else if(recenter){
+      var p=motifPoint(key);if(p)showLens(p.x,p.y);
+    }
   }
   function nearestMotif(x,y){
-    var nearest=null,min=125;
-    hotspots.forEach(function(button){if(button.hidden)return;var r=button.getBoundingClientRect(),vr=viewport.getBoundingClientRect();var dx=x-(r.left-vr.left+r.width/2),dy=y-(r.top-vr.top+r.height/2),d=Math.sqrt(dx*dx+dy*dy);if(d<min){min=d;nearest=button.dataset.hotspot}});
-    return nearest;
+    var visible=hotspots.filter(function(button){return !button.hidden});
+    if(!visible.length)return null;
+    var nearest=null,min=Infinity,vr=viewport.getBoundingClientRect();
+    visible.forEach(function(button){
+      var r=button.getBoundingClientRect();
+      var dx=x-(r.left-vr.left+r.width/2),dy=y-(r.top-vr.top+r.height/2),d=Math.sqrt(dx*dx+dy*dy);
+      if(d<min){min=d;nearest=button.dataset.hotspot}
+    });
+    return min<240?nearest:null;
   }
+  function adjustZoom(delta){
+    zoom=Math.max(1.6,Math.min(4,Number((zoom+delta).toFixed(1))));
+    updateZoomUI();
+    var p=lensInitialized?lensPoint:(motifPoint(activeMotif)||{x:viewport.clientWidth/2,y:viewport.clientHeight/2});
+    showLens(p.x,p.y);
+  }
+  if(zoomOutBtn)zoomOutBtn.addEventListener('click',function(e){e.stopPropagation();adjustZoom(-0.4)});
+  if(zoomInBtn)zoomInBtn.addEventListener('click',function(e){e.stopPropagation();adjustZoom(0.4)});
   viewport.addEventListener('pointermove',function(e){
     if(e.pointerType==='touch'&&!dragging)return;
-    var r=viewport.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;showLens(x,y);var nearest=nearestMotif(x,y);if(nearest&&nearest!==activeMotif)setActive(nearest,false);
+    if(!dragging&&e.target.closest('.zoom-controls'))return;
+    var r=viewport.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    showLens(x,y);
+    var nearest=nearestMotif(x,y);if(nearest&&nearest!==activeMotif)updateNotesOnly(nearest);
   });
-  viewport.addEventListener('pointerdown',function(e){if(e.button!==0||e.target.closest('.hotspot'))return;dragging=true;if(viewport.setPointerCapture)viewport.setPointerCapture(e.pointerId);var r=viewport.getBoundingClientRect();showLens(e.clientX-r.left,e.clientY-r.top)});
+  viewport.addEventListener('pointerdown',function(e){
+    if(e.button!==0||e.target.closest('.hotspot')||e.target.closest('.zoom-controls'))return;
+    dragging=true;if(viewport.setPointerCapture)viewport.setPointerCapture(e.pointerId);
+    var r=viewport.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    showLens(x,y);
+    var nearest=nearestMotif(x,y);if(nearest&&nearest!==activeMotif)updateNotesOnly(nearest);
+  });
   viewport.addEventListener('pointerup',function(e){dragging=false;if(viewport.hasPointerCapture(e.pointerId))viewport.releasePointerCapture(e.pointerId)});
   viewport.addEventListener('pointercancel',function(){dragging=false});
   viewport.addEventListener('pointerleave',function(){if(!dragging)viewport.classList.remove('is-zooming')});
@@ -155,14 +215,22 @@
   viewport.addEventListener('blur',function(){viewport.classList.remove('is-zooming')});
   viewport.addEventListener('keydown',function(e){
     if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','Enter'].indexOf(e.key)===-1)return;
-    e.preventDefault();var p=lensInitialized?lensPoint:(motifPoint(activeMotif)||{x:viewport.clientWidth/2,y:viewport.clientHeight/2});
-    if(e.key==='ArrowLeft')p.x-=18;if(e.key==='ArrowRight')p.x+=18;if(e.key==='ArrowUp')p.y-=18;if(e.key==='ArrowDown')p.y+=18;
-    if(e.key==='+'||e.key==='=')zoom=Math.min(4,zoom+.2);if(e.key==='-')zoom=Math.max(1.6,zoom-.2);if(e.key==='Enter'){if(viewport.classList.contains('is-zooming')){viewport.classList.remove('is-zooming');return}showLens(p.x,p.y);return}
-    showLens(p.x,p.y);var nearest=nearestMotif(p.x,p.y);if(nearest&&nearest!==activeMotif)setActive(nearest,false);
+    e.preventDefault();
+    if(e.key==='+'||e.key==='='){adjustZoom(0.4);return}
+    if(e.key==='-'){adjustZoom(-0.4);return}
+    var p=lensInitialized?{x:lensPoint.x,y:lensPoint.y}:(motifPoint(activeMotif)||{x:viewport.clientWidth/2,y:viewport.clientHeight/2});
+    if(e.key==='ArrowLeft')p.x-=24;if(e.key==='ArrowRight')p.x+=24;if(e.key==='ArrowUp')p.y-=24;if(e.key==='ArrowDown')p.y+=24;
+    if(e.key==='Enter'){if(viewport.classList.contains('is-zooming')){viewport.classList.remove('is-zooming');return}showLens(p.x,p.y);return}
+    showLens(p.x,p.y);
+    var nearest=nearestMotif(p.x,p.y);if(nearest&&nearest!==activeMotif)updateNotesOnly(nearest);
   });
-  motifButtons.forEach(function(button){button.addEventListener('mouseenter',function(){setActive(button.dataset.motif,true)});button.addEventListener('focus',function(){setActive(button.dataset.motif,true)});button.addEventListener('click',function(){setActive(button.dataset.motif,true)})});
-  hotspots.forEach(function(button){button.addEventListener('click',function(e){e.stopPropagation();setActive(button.dataset.hotspot,true)})});
-  image.addEventListener('load',renderHotspots);window.addEventListener('resize',function(){renderHotspots();if(viewport.classList.contains('is-zooming'))showLens(lensPoint.x,lensPoint.y)});renderHotspots();
+  motifButtons.forEach(function(button){
+    button.addEventListener('click',function(){setActive(button.dataset.motif,true,true)});
+    button.addEventListener('focus',function(){setActive(button.dataset.motif,true,true)});
+  });
+  hotspots.forEach(function(button){button.addEventListener('click',function(e){e.stopPropagation();setActive(button.dataset.hotspot,true,true)})});
+  image.addEventListener('load',renderHotspots);window.addEventListener('resize',function(){renderHotspots();if(viewport.classList.contains('is-zooming'))showLens(lensPoint.x,lensPoint.y)});
+  updateZoomUI();renderHotspots();
 
   var ranks={
     emperor:{name:'皇帝御用',en:'IMPERIAL DRAGON ROBE',description:'以正面龙、行龙与海水江崖组织画面。主体龙纹占据显著位置，金线与浓彩共同强化体量，体现皇家御用织物严整而宏阔的审美。',image:'assets/dragon-robe.jpg',alt:'皇帝御用龙纹袍料',caption:'皇帝御用 · 龙纹袍料',colors:'明黄、石青、朱红',swatches:['#c79b2e','#23485c','#9e3d31','#d8bd79'],gold:'高密度织金，勾勒主体轮廓',meaning:'皇权、正统与天地秩序'},

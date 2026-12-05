@@ -44,12 +44,12 @@ img.is-missing{object-fit:cover;background:var(--bg-3)}
 .brand-title{font-family:var(--serif);font-size:1.35rem;font-weight:700;letter-spacing:.12em;line-height:1.25}
 .brand-sub{font-family:var(--en);font-size:.58rem;letter-spacing:.25em;color:hsl(var(--gold));display:block;margin-top:2px}
 .nav-links{display:flex;gap:clamp(1.4rem,2.4vw,2.8rem);list-style:none}
-.nav-links a{font-size:.86rem;letter-spacing:.15em;color:hsl(var(--ink-dim));position:relative;padding:.45rem 0;transition:color .3s}
+.nav-links a{font-size:.86rem;letter-spacing:.15em;color:hsl(var(--ink-dim));position:relative;padding:.45rem 0;transition:opacity 140ms ease-out,color 140ms ease-out}
 .nav-links a:hover,.nav-links a.active{color:hsl(var(--ink))}
-.nav-links a::after{content:"";position:absolute;bottom:0;left:50%;width:0;height:1px;background:hsl(var(--gold));transform:translateX(-50%);transition:width .35s}
-.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-links a::after{content:"";position:absolute;bottom:0;left:50%;width:100%;height:1px;background:hsl(var(--gold));transform:translateX(-50%) scaleX(0);opacity:0;transition:transform 150ms ease-out,opacity 150ms ease-out}
+.nav-links a:hover::after,.nav-links a.active::after{transform:translateX(-50%) scaleX(1);opacity:1}
 .nav-actions{display:flex;align-items:center;gap:1rem}
-.btn-guide{background:transparent;border:var(--gold-line);color:hsl(var(--gold));padding:.48rem 1rem;font-size:.76rem;letter-spacing:.12em;display:flex;align-items:center;gap:.5rem;transition:all .4s var(--ease);white-space:nowrap}
+.btn-guide{background:transparent;border:var(--gold-line);color:hsl(var(--gold));padding:.48rem 1rem;font-size:.76rem;letter-spacing:.12em;display:flex;align-items:center;gap:.5rem;transition:background-color 150ms ease-out,opacity 150ms ease-out,scale 150ms ease-out;white-space:nowrap}
 .btn-guide:hover{background:hsl(var(--gold));color:hsl(var(--bg))}
 .dot-pulse{width:6px;height:6px;background:hsl(var(--cinnabar));border-radius:50%;animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 hsl(var(--cinnabar)/.7)}70%{box-shadow:0 0 0 6px hsl(var(--cinnabar)/0)}100%{box-shadow:0 0 0 0 hsl(var(--cinnabar)/0)}}
@@ -90,11 +90,13 @@ img.is-missing{object-fit:cover;background:var(--bg-3)}
 .hero-title span{display:block;font-size:clamp(1.05rem,1.6vw,1.35rem);font-weight:400;color:hsl(var(--ink-dim));letter-spacing:.2em;margin-top:.9rem}
 .hero-desc{font-size:.95rem;color:hsl(var(--ink-dim));max-width:32rem;margin-bottom:2.2rem;line-height:1.95;text-wrap:pretty}
 .hero-cta{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
-.btn-gold,.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:.9rem;min-height:46px;padding:.9rem 2rem;font-size:.86rem;letter-spacing:.12em;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease)}
+.btn-gold,.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:.9rem;min-height:46px;padding:.9rem 2rem;font-size:.86rem;letter-spacing:.12em;transition:background-color 150ms ease-out,opacity 150ms ease-out,transform 150ms ease-out,scale 150ms ease-out}
 .btn-gold{background:hsl(var(--gold-bright));color:hsl(222 25% 8%);font-weight:600}
 .btn-gold:hover{background:hsl(45 78% 74%);transform:translateY(-2px)}
 .btn-outline{border:1px solid hsl(var(--ink)/.3)}
 .btn-outline:hover{border-color:hsl(var(--gold));color:hsl(var(--gold-bright));background:hsl(var(--gold)/.04)}
+button:not(:disabled):not([aria-disabled="true"]):active,.btn-gold:not([aria-disabled="true"]):active,.btn-outline:not([aria-disabled="true"]):active,.btn-guide:not([aria-disabled="true"]):active{scale:.96;transition:scale 150ms ease-out}
+button:disabled,button[aria-disabled="true"]{scale:1}
 .egg-hint{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.5rem;font-size:.73rem;color:hsl(var(--gold)/.82);letter-spacing:.12em}
 .hint-touch{display:none}
 @media (hover:none){.hint-pointer{display:none}.hint-touch{display:inline}}
@@ -141,7 +143,7 @@ img.is-missing{object-fit:cover;background:var(--bg-3)}
 .history-event h3{font-family:var(--serif);font-size:1.22rem;letter-spacing:.1em;font-weight:600;margin-bottom:.55rem}
 .history-event p{font-size:.86rem;color:hsl(var(--ink-dim));line-height:1.9;max-width:550px}
 .craft-switch{display:inline-flex;border:var(--line);margin-bottom:2rem;padding:4px;background:hsl(var(--bg)/.5)}
-.craft-tab{border:0;background:transparent;min-height:42px;padding:.7rem 1.5rem;font-size:.82rem;letter-spacing:.1em;color:hsl(var(--ink-dim));cursor:pointer;transition:background .3s,color .3s}
+.craft-tab{border:0;background:transparent;min-height:42px;padding:.7rem 1.5rem;font-size:.82rem;letter-spacing:.1em;color:hsl(var(--ink-dim));cursor:pointer;transition:background-color 140ms ease-out,opacity 140ms ease-out,scale 150ms ease-out}
 .craft-tab[aria-selected="true"]{background:hsl(var(--gold-bright));color:hsl(222 25% 8%)}
 .craft-exhibit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(340px,.8fr);border:var(--gold-line);background:hsl(var(--bg-2)/.82)}
 .craft-visual{position:relative;min-height:600px;overflow:hidden;border-right:var(--gold-line);background:hsl(var(--bg))}
@@ -168,13 +170,13 @@ img.is-missing{object-fit:cover;background:var(--bg-3)}
 .craft-progress{height:1px;background:hsl(var(--ink)/.12);margin:1.7rem 0}
 .craft-progress span{display:block;height:100%;background:hsl(var(--gold));transition:width .5s var(--ease)}
 .craft-steps{list-style:none;display:grid;gap:.35rem}
-.craft-step-button{width:100%;border:0;border-left:1px solid hsl(var(--ink)/.14);background:transparent;text-align:left;padding:.62rem .8rem;color:hsl(var(--ink-dim));font-size:.78rem;letter-spacing:.08em;cursor:pointer;display:flex;gap:1rem;transition:color .25s,border-color .25s,background .25s}
+.craft-step-button{width:100%;border:0;border-left:1px solid hsl(var(--ink)/.14);background:transparent;text-align:left;padding:.62rem .8rem;color:hsl(var(--ink-dim));font-size:.78rem;letter-spacing:.08em;cursor:pointer;display:flex;gap:1rem;transition:background-color 140ms ease-out,opacity 140ms ease-out,scale 150ms ease-out}
 .craft-step-button span{font-family:var(--en);font-size:.68rem;color:hsl(var(--gold)/.6)}
 .craft-step-button:hover{color:hsl(var(--ink));background:hsl(var(--ink)/.025)}
 .craft-step-button[aria-current="step"]{border-left-color:hsl(var(--gold));color:hsl(var(--ink));background:hsl(var(--gold)/.05)}
 .craft-step-button[aria-current="step"] span{color:hsl(var(--gold))}
 .craft-controls{display:flex;align-items:center;gap:.65rem;margin-top:auto;padding-top:1.8rem}
-.icon-button,.text-button{border:var(--line);background:transparent;min-width:44px;height:44px;cursor:pointer;transition:border-color .3s,color .3s,background .3s}
+.icon-button,.text-button{border:var(--line);background:transparent;min-width:44px;height:44px;cursor:pointer;transition:background-color 140ms ease-out,opacity 140ms ease-out,scale 150ms ease-out}
 .icon-button{width:44px;font-size:1rem}
 .text-button{padding:0 1rem;font-size:.72rem;letter-spacing:.08em}
 .icon-button:hover,.text-button:hover{border-color:hsl(var(--gold));color:hsl(var(--gold));background:hsl(var(--gold)/.04)}
@@ -195,7 +197,7 @@ img.is-missing{object-fit:cover;background:var(--bg-3)}
 .index-header{display:flex;justify-content:space-between;padding:1.3rem 1.4rem;border-bottom:var(--line);font-size:.73rem;letter-spacing:.12em}
 .index-header span:last-child{color:hsl(var(--ink-dim));font-size:.66rem}
 .index-list{display:flex;flex-direction:column}
-.collection-item{position:relative;width:100%;border:0;border-bottom:var(--line);background:transparent;text-align:left;padding:1.35rem 1.4rem;cursor:pointer;transition:background .35s}
+.collection-item{position:relative;width:100%;border:0;border-bottom:var(--line);background:transparent;text-align:left;padding:1.35rem 1.4rem;cursor:pointer;transition:background-color 140ms ease-out,opacity 140ms ease-out,scale 150ms ease-out}
 .collection-item::before{content:"";position:absolute;right:1.25rem;top:50%;width:5px;height:5px;background:hsl(var(--gold-bright));transform:translateY(-50%) rotate(45deg) scale(0);transition:transform .35s var(--ease)}
 .collection-item:hover{background:hsl(var(--gold)/.045)}
 .collection-item[aria-pressed="true"]{background:hsl(var(--gold)/.085)}
@@ -321,7 +323,9 @@ img.is-missing{object-fit:cover;background:var(--bg-3)}
   .jinbao-dialog{margin:auto;width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}
 }
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.gilt-light,.gilt-glint{display:none}.dot-pulse,.scroll-line,.gold-sweep,.craft-focus::before{animation:none}
+  html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:opacity 150ms ease-out}.gilt-light,.gilt-glint{opacity:0!important}.dot-pulse,.scroll-line,.gold-sweep,.craft-focus::before{animation:none}
+  button:not(:disabled):active,.btn-gold:active,.btn-outline:active,.btn-guide:active{scale:1}
+  .hero-photo,.craft-photo,.record-image,.craft-focus,.craft-progress span{transform:none!important;transition:opacity 150ms ease-out}
 }
 </style>
 </head>
@@ -455,7 +459,7 @@ img.is-missing{object-fit:cover;background:var(--bg-3)}
     <div class="reveal">
       <div class="craft-exhibit" id="craftExhibit" role="tabpanel" aria-labelledby="loomTab">
         <div class="craft-visual" id="craftVisual" data-mode="loom">
-          <img class="craft-photo" id="craftImage" src="assets/loom-artisans.jpg" alt="两位匠人在大花楼木织机上协作织造云锦" loading="lazy" decoding="async">
+          <img class="craft-photo" id="craftImage" src="assets/wikimedia/loom-nanjing.jpg" alt="南京云锦大花楼木织机与金黄经线实景" loading="lazy" decoding="async">
           <div class="craft-grid" aria-hidden="true"></div>
           <div class="craft-visual-top"><span>DIGITAL CRAFT LAB</span><span id="craftModeEn">JACQUARD LOOM</span></div>
           <div class="craft-focus" id="craftFocus" aria-hidden="true"><span id="craftFocusLabel">花本</span></div>
@@ -552,7 +556,7 @@ img.is-missing{object-fit:cover;background:var(--bg-3)}
   <div class="container">
     <div class="heritage-layout">
       <div class="heritage-visual reveal">
-        <img src="assets/yunjin-triptych.jpg" alt="云锦织金三联纹样：云鹤、龙纹海水江崖与蝙蝠寿桃" loading="lazy">
+        <img src="assets/yunjin-triptych.jpg" alt="黑地五彩云龙海水江崖纹织锦袍服" loading="lazy">
         <div class="heritage-visual-caption"><strong>古纹 · 新生</strong><span>TRADITION AS A<br>LIVING LANGUAGE</span></div>
       </div>
       <div class="heritage-content reveal">
@@ -636,7 +640,7 @@ img.is-missing{object-fit:cover;background:var(--bg-3)}
 
   var craftData={
     loom:{
-      tab:'loomTab',image:'assets/loom-artisans.jpg',alt:'两位匠人在大花楼木织机上协作织造云锦',modeEn:'JACQUARD LOOM',visualTitle:'大花楼木织机',visualMeta:'TWO ARTISANS\nONE BROCADE',
+      tab:'loomTab',image:'assets/wikimedia/loom-nanjing.jpg',alt:'南京云锦大花楼木织机与金黄经线实景',modeEn:'JACQUARD LOOM',visualTitle:'大花楼木织机',visualMeta:'TWO ARTISANS\nONE BROCADE',
       steps:[
         {title:'花本悬于花楼',short:'花本记录',focus:'花本',x:48,y:29,desc:'纹样先由图纸转译为花本，脚子线与耳子线记录提花次序。它像一套古老的“程序”，告诉织机哪些经线应当在某一次织造中抬起。'},
         {title:'拽花工提经',short:'拽花提经',focus:'拽花工',x:76,y:35,desc:'拽花工高坐花楼之上，依照花本次序提起相应经线，为投梭形成开口。每一次提拉，都对应纹样中的一组信息。'},
@@ -645,7 +649,7 @@ img.is-missing{object-fit:cover;background:var(--bg-3)}
       ]
     },
     zhuanghua:{
-      tab:'zhuanghuaTab',image:'assets/brocade-detail.jpg',alt:'妆花云锦的龙纹、彩纬与金线细节',modeEn:'ZHUANGHUA TECHNIQUE',visualTitle:'妆花 · 挖花盘织',visualMeta:'CONTINUOUS WARP\nLOCAL WEFT',
+      tab:'zhuanghuaTab',image:'assets/wikimedia/bag-brocade-2.jpg',alt:'妆花云锦的彩纬与经纬交织细节',modeEn:'ZHUANGHUA TECHNIQUE',visualTitle:'妆花 · 挖花盘织',visualMeta:'CONTINUOUS WARP\nLOCAL WEFT',
       steps:[
         {title:'通经为骨',short:'通经为骨',focus:'经线',x:50,y:35,desc:'经线纵向贯通全幅，构成织物稳定的骨架。所谓“通经”，是妆花复杂变化得以展开的基础。'},
         {title:'断纬配色',short:'断纬配色',focus:'彩纬',x:37,y:53,desc:'彩纬不必像普通纬线一样横贯全幅，而可根据花纹需要，在局部区域往返织入，因此称为“断纬”。'},
@@ -720,9 +724,9 @@ img.is-missing{object-fit:cover;background:var(--bg-3)}
 
   var collectionData=[
     {id:'YJ-ZH-001',title:'黄地妆花龙纹华盖',category:'妆花 · ZHUANGHUA',era:'明',type:'妆花',material:'蚕丝、金线',craft:'妆花、织金',motif:'龙纹、莲花、云气',image:'assets/dragon-canopy.jpg',position:'center',summary:'黄地之上，龙纹与莲花交错铺陈，四周云气与龙纹层层呼应。浓艳色彩由金线收束，呈现明代妆花织物饱满而庄严的秩序。',value:'妆花的价值不只在“华丽”，更在于彩纬可以依纹配色、局部盘织，使同一件作品拥有近乎绘画般的层次。'},
-    {id:'YJ-ZH-002',title:'黄地妆花织金龙纹袍料',category:'妆花 / 织金 · BROCADE',era:'清',type:'妆花 / 织金',material:'蚕丝、金线',craft:'妆花、织金、逐花异色',motif:'云龙、宝珠、海水江崖',image:'assets/dragon-robe.jpg',position:'center 38%',summary:'袍料以黄地为基调，正龙、行龙与云气错落布局，下幅海水江崖收束全局。纹样既服务于衣料结构，也形成庄严、连续的视觉节奏。',value:'它将织造的精密与宫廷纹样的秩序合为一体：金线塑造龙的体量，彩纬铺开云水层次，展示云锦材料、工艺与象征意义的高度统一。'},
-    {id:'YJ-ZJ-003',title:'金地云龙纹锦',category:'织金 · ZHIJIN',era:'近现代',type:'织金',material:'蚕丝、金线',craft:'织金',motif:'正面龙、云气、花卉',image:'assets/brocade-detail.jpg',position:'center',summary:'正面龙居于视觉中心，金线勾勒鳞甲与须发，彩色云气和花卉穿插其间。近观可见经纬交织形成的细密肌理，远观则呈现完整的金光体量。',value:'织金之美来自材料与组织的共同作用。光线掠过锦面时，金线随观看角度变化明暗，使静态织物拥有流动的光泽。'},
-    {id:'YJ-GJ-004',title:'云鹤纹补服（纹样复原）',category:'补服纹样 · RANK BADGE',era:'清制式 · 数字复原',type:'补服纹样',material:'蚕丝、金线',craft:'妆花、织金',motif:'仙鹤、祥云',image:'assets/crane-badge.jpg',position:'center 48%',summary:'鹤纹舒展于层层祥云之间，金线云纹围绕白色羽翅形成明暗对照。数字复原让补服纹样的构图、配色与服装位置可以被整体观察。',value:'补服纹样既是装饰，也是一种视觉秩序。鹤所承载的高雅与长寿寓意，和补服制度中的身份表达相互交织，体现云锦“图必有意，意必吉祥”的传统。'}
+    {id:'YJ-ZH-002',title:'黄地妆花织金龙纹袍料',category:'妆花 / 织金 · BROCADE',era:'清',type:'妆花 / 织金',material:'蚕丝、金线',craft:'妆花、织金、逐花异色',motif:'云龙、宝珠、海水江崖',image:'assets/wikimedia/qing-imperial-robe.jpg',position:'center 38%',summary:'袍料以黄地为基调，正龙、行龙与云气错落布局，下幅海水江崖收束全局。纹样既服务于衣料结构，也形成庄严、连续的视觉节奏。',value:'它将织造的精密与宫廷纹样的秩序合为一体：金线塑造龙的体量，彩纬铺开云水层次，展示云锦材料、工艺与象征意义的高度统一。'},
+    {id:'YJ-ZJ-003',title:'金地云龙纹锦',category:'织金 · ZHIJIN',era:'近现代',type:'织金',material:'蚕丝、金线',craft:'织金',motif:'正面龙、云气、花卉',image:'assets/wikimedia/robe-detail-2.jpg',position:'center',summary:'正面龙居于视觉中心，金线勾勒鳞甲与须发，彩色云气和花卉穿插其间。近观可见经纬交织形成的细密肌理，远观则呈现完整的金光体量。',value:'织金之美来自材料与组织的共同作用。光线掠过锦面时，金线随观看角度变化明暗，使静态织物拥有流动的光泽。'},
+    {id:'YJ-GJ-004',title:'云鹤纹补服（纹样复原）',category:'补服纹样 · RANK BADGE',era:'清制式 · 数字复原',type:'补服纹样',material:'蚕丝、金线',craft:'妆花、织金',motif:'仙鹤、祥云',image:'assets/motifs/crane-panel.jpg',position:'center 48%',summary:'鹤纹舒展于层层祥云之间，金线云纹围绕白色羽翅形成明暗对照。数字复原让补服纹样的构图、配色与服装位置可以被整体观察。',value:'补服纹样既是装饰，也是一种视觉秩序。鹤所承载的高雅与长寿寓意，和补服制度中的身份表达相互交织，体现云锦“图必有意，意必吉祥”的传统。'}
   ];
   var collectionIndex=0,collectionItems=Array.from(document.querySelectorAll('.collection-item'));
   var recordImage=document.getElementById('recordImage');
