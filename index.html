@@ -39,10 +39,9 @@ img.is-missing{object-fit:cover;background:var(--bg-3)}
 .container{width:min(var(--content),88vw);margin-inline:auto}
 .navbar{position:fixed;inset:0 0 auto;z-index:1000;padding:1.15rem 4vw;display:flex;justify-content:space-between;align-items:center;border-bottom:var(--line);background:hsl(var(--bg)/.68);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:padding .45s var(--ease),background .45s}
 .navbar.scrolled{padding:.75rem 4vw;background:hsl(var(--bg)/.94);border-bottom:var(--gold-line)}
-.brand{display:flex;align-items:center;gap:.85rem;flex:none}
-.brand-seal{width:32px;height:32px;border:1px solid hsl(var(--gold));display:grid;place-items:center;font-family:var(--serif);font-size:.9rem;font-weight:700;color:hsl(var(--gold));position:relative}
-.brand-seal::after{content:"";position:absolute;inset:2px;border:1px solid hsl(var(--cinnabar))}
-.brand-title{font-family:var(--serif);font-size:1.35rem;font-weight:700;letter-spacing:.22em;line-height:1.25}
+.brand{display:flex;align-items:center;gap:.68rem;flex:none}
+.brand-seal{width:32px;height:32px;display:block;flex:none}
+.brand-title{font-family:var(--serif);font-size:1.35rem;font-weight:700;letter-spacing:.12em;line-height:1.25}
 .brand-sub{font-family:var(--en);font-size:.58rem;letter-spacing:.25em;color:hsl(var(--gold));display:block;margin-top:2px}
 .nav-links{display:flex;gap:clamp(1.4rem,2.4vw,2.8rem);list-style:none}
 .nav-links a{font-size:.86rem;letter-spacing:.15em;color:hsl(var(--ink-dim));position:relative;padding:.45rem 0;transition:color .3s}
@@ -330,8 +329,8 @@ img.is-missing{object-fit:cover;background:var(--bg-3)}
 <a class="skip-link" href="#main">跳至主要内容</a>
 <header class="navbar" id="navbar">
   <a href="#top" class="brand" aria-label="锦承数字展馆首页">
-    <div class="brand-seal" aria-hidden="true">锦</div>
-    <div><div class="brand-title">锦承</div><span class="brand-sub">JINCHENG · YUNJIN MUSEUM</span></div>
+    <img src="assets/brand-seal.svg" alt="" class="brand-seal" aria-hidden="true" width="32" height="32">
+    <div><div class="brand-title">锦承</div><span class="brand-sub">JINCHENG · YUNJIN</span></div>
   </a>
   <nav aria-label="主导航">
     <ul class="nav-links" id="navLinks">
@@ -575,7 +574,7 @@ img.is-missing{object-fit:cover;background:var(--bg-3)}
 <footer class="footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a href="#top" class="brand"><div class="brand-seal" aria-hidden="true">锦</div><div><div class="brand-title">锦承</div><span class="brand-sub">JINCHENG · YUNJIN MUSEUM</span></div></a>
+      <a href="#top" class="brand"><img src="assets/brand-seal.svg" alt="" class="brand-seal" aria-hidden="true" width="32" height="32"><div><div class="brand-title">锦承</div><span class="brand-sub">JINCHENG · YUNJIN</span></div></a>
       <p>寸锦寸金，经纬传薪。以数字展陈连接南京云锦的历史、技艺、艺术与未来。</p>
     </div>
     <ul class="footer-nav" aria-label="页脚导航"><li><a href="#history">锦史</a></li><li><a href="craft.html">锦艺</a></li><li><a href="collection.html">锦藏</a></li><li><a href="heritage.html">锦承</a></li><li><a href="value.html">价值</a></li></ul>

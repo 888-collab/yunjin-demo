@@ -26,10 +26,9 @@ button,a{-webkit-tap-highlight-color:transparent}
 .container{width:min(var(--content),88vw);margin-inline:auto}
 .navbar{position:fixed;inset:0 0 auto;z-index:1000;padding:1.15rem 4vw;display:flex;justify-content:space-between;align-items:center;border-bottom:var(--line);background:hsl(var(--bg)/.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:padding .45s var(--ease),background .45s}
 .navbar.scrolled{padding:.75rem 4vw;background:hsl(var(--bg)/.96);border-bottom:var(--gold-line)}
-.brand{display:flex;align-items:center;gap:.85rem;flex:none}
-.brand-seal{width:32px;height:32px;border:1px solid hsl(var(--gold));display:grid;place-items:center;font-family:var(--serif);font-size:.9rem;font-weight:700;color:hsl(var(--gold));position:relative}
-.brand-seal::after{content:"";position:absolute;inset:2px;border:1px solid hsl(var(--cinnabar))}
-.brand-title{font-family:var(--serif);font-size:1.35rem;font-weight:700;letter-spacing:.22em;line-height:1.25}
+.brand{display:flex;align-items:center;gap:.68rem;flex:none}
+.brand-seal{width:32px;height:32px;display:block;flex:none}
+.brand-title{font-family:var(--serif);font-size:1.35rem;font-weight:700;letter-spacing:.12em;line-height:1.25}
 .brand-sub{font-family:var(--en);font-size:.58rem;letter-spacing:.25em;color:hsl(var(--gold));display:block;margin-top:2px}
 .nav-links{display:flex;gap:clamp(1.4rem,2.4vw,2.8rem);list-style:none}
 .nav-links a{font-size:.86rem;letter-spacing:.15em;color:hsl(var(--ink-dim));position:relative;padding:.45rem 0;transition:color .3s}
