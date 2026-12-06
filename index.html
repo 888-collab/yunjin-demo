@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="锦承南京云锦非遗数字展馆，以锦史、锦艺、锦藏、锦承与价值五个部分呈现云锦历史、织造技艺、艺术藏品、当代传承与东方美学。">
+<meta name="description" content="锦承南京云锦数字博物馆，以锦史、锦艺、锦藏、锦承与价值五个部分呈现云锦历史、织造技艺、艺术藏品、当代传承与东方美学。">
 <meta name="theme-color" content="#0f1115">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<title>锦承 — 南京云锦非遗数字展馆</title>
+<title>锦承 — 南京云锦数字博物馆</title>
+<script>if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('has-preloader');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:222 20% 6%;--bg-2:220 18% 9%;--bg-3:220 15% 12%;--ink:42 34% 95%;--ink-dim:42 7% 70%;
@@ -39,10 +40,26 @@ img.is-missing{object-fit:cover;background:var(--bg-3)}
 .container{width:min(var(--content),88vw);margin-inline:auto}
 .navbar{position:fixed;inset:0 0 auto;z-index:1000;padding:1.15rem 4vw;display:flex;justify-content:space-between;align-items:center;border-bottom:var(--line);background:hsl(var(--bg)/.68);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:padding .45s var(--ease),background .45s}
 .navbar.scrolled{padding:.75rem 4vw;background:hsl(var(--bg)/.94);border-bottom:var(--gold-line)}
-.brand{display:flex;align-items:center;gap:.68rem;flex:none}
-.brand-seal{width:32px;height:32px;display:block;flex:none}
-.brand-title{font-family:var(--serif);font-size:1.35rem;font-weight:700;letter-spacing:.12em;line-height:1.25}
-.brand-sub{font-family:var(--en);font-size:.58rem;letter-spacing:.25em;color:hsl(var(--gold));display:block;margin-top:2px}
+.brand{display:inline-flex;align-items:center;gap:.68rem;flex:none;color:#4A1C13;--jc-wood-start:#63291D;--jc-wood-mid:#4A1C13;--jc-wood-end:#331009;--jc-ink:#4A1C13;--jc-sub-ink:#6E473B;transition:opacity 180ms ease-out}
+.brand:hover{opacity:.9}
+.navbar .brand,.footer .brand,.site-preloader .brand{color:#F7F5F0;--jc-wood-start:#FFFFFF;--jc-wood-mid:#F7F5F0;--jc-wood-end:#E6DFD2;--jc-ink:#F7F5F0;--jc-sub-ink:rgba(247,245,240,.72)}
+.jincheng-logo-horizontal{display:block;width:auto;height:44px;flex:none}
+.footer .jincheng-logo-horizontal{height:52px}
+.site-preloader{position:fixed;inset:0;z-index:3000;display:none;place-items:center;padding:2rem;background:radial-gradient(circle at 50% 44%,rgba(198,156,94,.11),transparent 54%),#141416;color:#F7F5F0;cursor:pointer;transition:opacity 420ms var(--ease),visibility 420ms var(--ease)}
+html.has-preloader .site-preloader{display:grid}
+.site-preloader.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.preloader-inner{display:flex;flex-direction:column;align-items:center;gap:1.15rem;text-align:center}
+.preloader-mark{width:112px;height:112px}
+.preloader-weft{stroke-dasharray:260;stroke-dashoffset:260;animation:preloaderWeave 900ms var(--ease) 100ms forwards}
+.preloader-text{display:flex;flex-direction:column;align-items:center;gap:.45rem}
+.preloader-title-row{display:inline-flex;align-items:center;gap:.85rem;font-family:var(--serif);font-size:1.75rem;font-weight:700;color:#F7F5F0}
+.preloader-en-row{display:inline-flex;align-items:center;gap:.65rem;font-family:'Cormorant Garamond',Georgia,serif;font-size:.72rem;font-weight:600;letter-spacing:.26em;color:#F7F5F0;padding-left:.26em}
+.preloader-en-row i{display:block;width:22px;height:1px;background:#C69C5E}
+.preloader-sub{font-family:var(--serif);font-size:.72rem;letter-spacing:.28em;padding-left:.28em;color:rgba(247,245,240,.72)}
+.preloader-rule{width:140px;height:1px;background:rgba(247,245,240,.14);overflow:hidden;position:relative;margin-top:.2rem}
+.preloader-rule::after{content:"";position:absolute;inset:0 auto 0 0;width:100%;background:linear-gradient(90deg,#B68948,#E3C794,#C49A5B);transform:scaleX(0);transform-origin:left;animation:preloaderProgress 900ms var(--ease) forwards}
+@keyframes preloaderWeave{to{stroke-dashoffset:0}}
+@keyframes preloaderProgress{to{transform:scaleX(1)}}
 .nav-links{display:flex;gap:clamp(1.4rem,2.4vw,2.8rem);list-style:none}
 .nav-links a{font-size:.86rem;letter-spacing:.15em;color:hsl(var(--ink-dim));position:relative;padding:.45rem 0;transition:opacity 140ms ease-out,color 140ms ease-out}
 .nav-links a:hover,.nav-links a.active{color:hsl(var(--ink))}
@@ -328,7 +345,7 @@ button:disabled,button[aria-disabled="true"]{scale:1}
   .heritage-layout{grid-template-columns:1fr}.heritage-visual{min-height:580px}.heritage-content{max-width:720px}
 }
 @media (max-width:720px){
-  :root{--section-space:5rem}.container{width:90vw}.brand-sub{font-size:.5rem}.brand-title{font-size:1.15rem}.brand-seal{width:28px;height:28px}.menu-toggle{width:44px;height:44px}
+  :root{--section-space:5rem}.container{width:90vw}.jincheng-logo-horizontal{height:40px}.footer .jincheng-logo-horizontal{height:44px}.menu-toggle{width:44px;height:44px}
   .hero{padding:92px 5vw 72px;min-height:auto;align-items:flex-end}.hero-title{font-size:clamp(2.7rem,12vw,3.4rem)}.hero-title span{letter-spacing:.14em}.hero-desc{font-size:.86rem}.hero-artwork{position:relative;right:auto;top:auto;transform:none;width:100%;max-width:none;aspect-ratio:16/10;margin-bottom:1.5rem;opacity:.88;filter:none}
   .hero-content{width:100%}.hero{flex-direction:column-reverse;justify-content:flex-end;align-items:stretch}
   .hero-cta{gap:.7rem}.btn-gold,.btn-outline{padding:.8rem 1.2rem;font-size:.76rem}.scroll-indicator{display:none}.egg{font-size:.75rem}.egg-1{left:8%}.egg-5{display:none}.coord-2{display:none}
@@ -345,6 +362,7 @@ button:disabled,button[aria-disabled="true"]{scale:1}
 @media (hover:none){.craft-probe-hint{display:none}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:opacity 150ms ease-out}.gilt-light,.gilt-glint{opacity:0!important}.dot-pulse,.scroll-line,.gold-sweep,.craft-focus::before{animation:none}
+  .site-preloader,.preloader-weft,.preloader-rule::after{animation:none!important;transition:opacity 150ms ease-out!important}
   button:not(:disabled):active,.btn-gold:active,.btn-outline:active,.btn-guide:active{scale:1}
   .hero-photo,.craft-photo,.craft-photo-vivid,.craft-stage,.craft-reveal-layer,.record-image,.craft-focus,.craft-progress span{transform:none!important;transition:opacity 150ms ease-out!important}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
@@ -353,10 +371,84 @@ button:disabled,button[aria-disabled="true"]{scale:1}
 </head>
 <body data-guide-title="展馆首页导览" data-guide-lead="循着一根丝线，从南京云锦的历史源流进入技艺、藏品、传承与价值。你可以按页面顺序参观，也可以从导航直接进入感兴趣的展厅。" data-guide-steps="先看锦史：理解云锦从古代织造到当代非遗的脉络|再逛四厅：依次体验锦艺、锦藏、锦承与价值|进入价值专题：读懂东方美学，并尝试生成数字藏书票|继续探索：每个展厅都有下一专题或下一展厅的入口" data-guide-foot="首页的金色光效会随鼠标移动。移动端可使用导航菜单进入各个展厅。">
 <a class="skip-link" href="#main">跳至主要内容</a>
+<div class="site-preloader" id="sitePreloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="112" height="112" fill="none" class="preloader-mark">
+      <defs>
+        <linearGradient id="jc-gold-pre" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#B68948"/>
+          <stop offset="50%" stop-color="#E3C794"/>
+          <stop offset="100%" stop-color="#C49A5B"/>
+        </linearGradient>
+      </defs>
+      <path d="M52 34 H148 L145 39 H55 Z" fill="#F7F5F0"/>
+      <path d="M44 33 C64 46, 68 62, 65 82 C60 116, 44 156, 22 186 C32 182, 42 170, 50 154 C62 128, 70 100, 72 80 C74 60, 68 44, 54 34 Z" fill="#F7F5F0"/>
+      <path d="M156 33 C136 46, 132 62, 135 82 C140 116, 156 156, 178 186 C168 182, 158 170, 150 154 C138 128, 130 100, 128 80 C126 60, 132 44, 146 34 Z" fill="#F7F5F0"/>
+      <path d="M97 21 C97 19, 103 19, 103 21 V158 L110 169 L100 184 L90 169 L97 158 Z M100 164 L95.5 169 L100 174 L104.5 169 Z" fill="#F7F5F0" fill-rule="evenodd"/>
+      <path d="M97 48 L74 68 H133 V73 H68 L97 44 Z" fill="#F7F5F0"/>
+      <rect x="58" y="114" width="84" height="5" fill="#F7F5F0"/>
+      <g stroke="url(#jc-gold-pre)" stroke-linecap="round">
+        <path class="preloader-weft" d="M44 168 C74 142, 62 126, 54 114 C44 98, 66 86, 102 78 C132 71, 144 46, 168 16" stroke-width="1.8"/>
+        <path class="preloader-weft" d="M47 165 C77 139, 65 123, 57 111 C47 95, 69 83, 105 75 C134 68, 146 44, 166 18" stroke-width="1.5"/>
+        <path class="preloader-weft" d="M50 162 C80 136, 68 120, 60 108 C50 92, 72 80, 108 72 C136 65, 148 42, 164 20" stroke-width="1.3"/>
+        <path class="preloader-weft" d="M53 159 C83 133, 71 117, 63 105 C53 89, 75 77, 111 69 C138 62, 150 40, 162 22" stroke-width="1.1"/>
+        <path class="preloader-weft" d="M55 116 C72 132, 114 116, 154 120 C172 122, 182 132, 185 144" stroke-width="1.6"/>
+        <path class="preloader-weft" d="M57 113 C74 129, 116 113, 155 117 C171 119, 180 128, 183 139" stroke-width="1.2"/>
+        <path class="preloader-weft" d="M59 110 C76 126, 118 110, 156 114 C170 116, 178 124, 181 134" stroke-width="1.0"/>
+      </g>
+    </svg>
+    <div class="preloader-text">
+      <div class="preloader-title-row"><span>锦</span><svg viewBox="0 0 18 18" width="14" height="14" fill="none"><path d="M9 1 Q11 7 17 9 Q11 11 9 17 Q7 11 1 9 Q7 7 9 1 Z" fill="#C69C5E"/></svg><span>承</span></div>
+      <div class="preloader-en-row"><i></i><span>JIN CHENG</span><i></i></div>
+      <span class="preloader-sub">南京云锦数字博物馆</span>
+    </div>
+    <div class="preloader-rule"></div>
+  </div>
+</div>
 <header class="navbar" id="navbar">
-  <a href="#top" class="brand" aria-label="锦承数字展馆首页">
-    <img src="assets/brand-seal.svg" alt="" class="brand-seal" aria-hidden="true" width="32" height="32">
-    <div><div class="brand-title">锦承</div><span class="brand-sub">JINCHENG · YUNJIN</span></div>
+  <a href="#top" class="brand" aria-label="锦承 — 南京云锦数字博物馆首页">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 76" width="300" height="76" fill="none" class="jincheng-logo-horizontal" aria-hidden="true">
+      <defs>
+        <linearGradient id="jc-wood-h" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="var(--jc-wood-start, #63291D)"/>
+          <stop offset="55%" stop-color="var(--jc-wood-mid, #4A1C13)"/>
+          <stop offset="100%" stop-color="var(--jc-wood-end, #331009)"/>
+        </linearGradient>
+        <linearGradient id="jc-gold-h" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#B68948"/>
+          <stop offset="50%" stop-color="#E3C794"/>
+          <stop offset="100%" stop-color="#C49A5B"/>
+        </linearGradient>
+      </defs>
+      <g transform="translate(8, 3) scale(0.35)">
+        <path d="M52 34 H148 L145 39 H55 Z" fill="url(#jc-wood-h)"/>
+        <path d="M44 33 C64 46, 68 62, 65 82 C60 116, 44 156, 22 186 C32 182, 42 170, 50 154 C62 128, 70 100, 72 80 C74 60, 68 44, 54 34 Z" fill="url(#jc-wood-h)"/>
+        <path d="M156 33 C136 46, 132 62, 135 82 C140 116, 156 156, 178 186 C168 182, 158 170, 150 154 C138 128, 130 100, 128 80 C126 60, 132 44, 146 34 Z" fill="url(#jc-wood-h)"/>
+        <path d="M97 21 C97 19, 103 19, 103 21 V158 L110 169 L100 184 L90 169 L97 158 Z M100 164 L95.5 169 L100 174 L104.5 169 Z" fill="url(#jc-wood-h)" fill-rule="evenodd"/>
+        <path d="M97 48 L74 68 H133 V73 H68 L97 44 Z" fill="url(#jc-wood-h)"/>
+        <rect x="58" y="114" width="84" height="5" fill="url(#jc-wood-h)"/>
+        <g stroke="url(#jc-gold-h)" stroke-linecap="round">
+          <path d="M44 168 C74 142, 62 126, 54 114 C44 98, 66 86, 102 78 C132 71, 144 46, 168 16" stroke-width="1.8"/>
+          <path d="M47 165 C77 139, 65 123, 57 111 C47 95, 69 83, 105 75 C134 68, 146 44, 166 18" stroke-width="1.5"/>
+          <path d="M50 162 C80 136, 68 120, 60 108 C50 92, 72 80, 108 72 C136 65, 148 42, 164 20" stroke-width="1.3"/>
+          <path d="M53 159 C83 133, 71 117, 63 105 C53 89, 75 77, 111 69 C138 62, 150 40, 162 22" stroke-width="1.1"/>
+        </g>
+        <g stroke="url(#jc-gold-h)" stroke-linecap="round">
+          <path d="M55 116 C72 132, 114 116, 154 120 C172 122, 182 132, 185 144" stroke-width="1.6"/>
+          <path d="M57 113 C74 129, 116 113, 155 117 C171 119, 180 128, 183 139" stroke-width="1.2"/>
+          <path d="M59 110 C76 126, 118 110, 156 114 C170 116, 178 124, 181 134" stroke-width="1.0"/>
+        </g>
+      </g>
+      <g transform="translate(88, 0)">
+        <text x="0" y="39" fill="var(--jc-ink, #4A1C13)" font-family="'Noto Serif SC', 'Songti SC', 'SimSun', serif" font-size="30" font-weight="700">锦</text>
+        <path d="M44 23 Q46 29 52 31 Q46 33 44 39 Q42 33 36 31 Q42 29 44 23 Z" fill="#C69C5E"/>
+        <text x="58" y="39" fill="var(--jc-ink, #4A1C13)" font-family="'Noto Serif SC', 'Songti SC', 'SimSun', serif" font-size="30" font-weight="700">承</text>
+        <line x1="0" y1="53" x2="18" y2="53" stroke="#C69C5E" stroke-width="1"/>
+        <text x="23" y="56.5" fill="var(--jc-ink, #4A1C13)" font-family="'Cormorant Garamond', Georgia, serif" font-size="10.5" font-weight="600" letter-spacing="2.8">JIN CHENG</text>
+        <line x1="115" y1="53" x2="133" y2="53" stroke="#C69C5E" stroke-width="1"/>
+        <text x="1" y="69" fill="var(--jc-sub-ink, #6E473B)" font-family="'Noto Serif SC', 'Songti SC', serif" font-size="8.5" letter-spacing="2.6">南京云锦数字博物馆</text>
+      </g>
+    </svg>
   </a>
   <nav aria-label="主导航">
     <ul class="nav-links" id="navLinks">
@@ -396,7 +488,7 @@ button:disabled,button[aria-disabled="true"]{scale:1}
   </div>
   <div class="hero-content">
     <p class="hero-kicker">Nanjing Yunjin · Intangible Heritage</p>
-    <h1 class="hero-title" id="heroTitle">锦承<span>南京云锦非遗数字展馆</span></h1>
+    <h1 class="hero-title" id="heroTitle">锦承<span>南京云锦数字博物馆</span></h1>
     <p class="hero-desc">从历史源流到经纬织造，从艺术典藏到当代新生。循着一根丝线，读懂南京云锦跨越千年的文化叙事。</p>
     <div class="hero-cta">
       <a class="btn-gold" href="collection.html">进入锦藏 <span aria-hidden="true">→</span></a>
@@ -609,17 +701,82 @@ button:disabled,button[aria-disabled="true"]{scale:1}
 <footer class="footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a href="#top" class="brand"><img src="assets/brand-seal.svg" alt="" class="brand-seal" aria-hidden="true" width="32" height="32"><div><div class="brand-title">锦承</div><span class="brand-sub">JINCHENG · YUNJIN</span></div></a>
+      <a href="#top" class="brand" aria-label="锦承 — 南京云锦数字博物馆首页">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 76" width="300" height="76" fill="none" class="jincheng-logo-horizontal" aria-hidden="true">
+          <defs>
+            <linearGradient id="jc-wood-f" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="var(--jc-wood-start, #63291D)"/>
+              <stop offset="55%" stop-color="var(--jc-wood-mid, #4A1C13)"/>
+              <stop offset="100%" stop-color="var(--jc-wood-end, #331009)"/>
+            </linearGradient>
+            <linearGradient id="jc-gold-f" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#B68948"/>
+              <stop offset="50%" stop-color="#E3C794"/>
+              <stop offset="100%" stop-color="#C49A5B"/>
+            </linearGradient>
+          </defs>
+          <g transform="translate(8, 3) scale(0.35)">
+            <path d="M52 34 H148 L145 39 H55 Z" fill="url(#jc-wood-f)"/>
+            <path d="M44 33 C64 46, 68 62, 65 82 C60 116, 44 156, 22 186 C32 182, 42 170, 50 154 C62 128, 70 100, 72 80 C74 60, 68 44, 54 34 Z" fill="url(#jc-wood-f)"/>
+            <path d="M156 33 C136 46, 132 62, 135 82 C140 116, 156 156, 178 186 C168 182, 158 170, 150 154 C138 128, 130 100, 128 80 C126 60, 132 44, 146 34 Z" fill="url(#jc-wood-f)"/>
+            <path d="M97 21 C97 19, 103 19, 103 21 V158 L110 169 L100 184 L90 169 L97 158 Z M100 164 L95.5 169 L100 174 L104.5 169 Z" fill="url(#jc-wood-f)" fill-rule="evenodd"/>
+            <path d="M97 48 L74 68 H133 V73 H68 L97 44 Z" fill="url(#jc-wood-f)"/>
+            <rect x="58" y="114" width="84" height="5" fill="url(#jc-wood-f)"/>
+            <g stroke="url(#jc-gold-f)" stroke-linecap="round">
+              <path d="M44 168 C74 142, 62 126, 54 114 C44 98, 66 86, 102 78 C132 71, 144 46, 168 16" stroke-width="1.8"/>
+              <path d="M47 165 C77 139, 65 123, 57 111 C47 95, 69 83, 105 75 C134 68, 146 44, 166 18" stroke-width="1.5"/>
+              <path d="M50 162 C80 136, 68 120, 60 108 C50 92, 72 80, 108 72 C136 65, 148 42, 164 20" stroke-width="1.3"/>
+              <path d="M53 159 C83 133, 71 117, 63 105 C53 89, 75 77, 111 69 C138 62, 150 40, 162 22" stroke-width="1.1"/>
+            </g>
+            <g stroke="url(#jc-gold-f)" stroke-linecap="round">
+              <path d="M55 116 C72 132, 114 116, 154 120 C172 122, 182 132, 185 144" stroke-width="1.6"/>
+              <path d="M57 113 C74 129, 116 113, 155 117 C171 119, 180 128, 183 139" stroke-width="1.2"/>
+              <path d="M59 110 C76 126, 118 110, 156 114 C170 116, 178 124, 181 134" stroke-width="1.0"/>
+            </g>
+          </g>
+          <g transform="translate(88, 0)">
+            <text x="0" y="39" fill="var(--jc-ink, #4A1C13)" font-family="'Noto Serif SC', 'Songti SC', 'SimSun', serif" font-size="30" font-weight="700">锦</text>
+            <path d="M44 23 Q46 29 52 31 Q46 33 44 39 Q42 33 36 31 Q42 29 44 23 Z" fill="#C69C5E"/>
+            <text x="58" y="39" fill="var(--jc-ink, #4A1C13)" font-family="'Noto Serif SC', 'Songti SC', 'SimSun', serif" font-size="30" font-weight="700">承</text>
+            <line x1="0" y1="53" x2="18" y2="53" stroke="#C69C5E" stroke-width="1"/>
+            <text x="23" y="56.5" fill="var(--jc-ink, #4A1C13)" font-family="'Cormorant Garamond', Georgia, serif" font-size="10.5" font-weight="600" letter-spacing="2.8">JIN CHENG</text>
+            <line x1="115" y1="53" x2="133" y2="53" stroke="#C69C5E" stroke-width="1"/>
+            <text x="1" y="69" fill="var(--jc-sub-ink, #6E473B)" font-family="'Noto Serif SC', 'Songti SC', serif" font-size="8.5" letter-spacing="2.6">南京云锦数字博物馆</text>
+          </g>
+        </svg>
+      </a>
       <p>寸锦寸金，经纬传薪。以数字展陈连接南京云锦的历史、技艺、艺术与未来。</p>
     </div>
     <ul class="footer-nav" aria-label="页脚导航"><li><a href="#history">锦史</a></li><li><a href="craft.html">锦艺</a></li><li><a href="collection.html">锦藏</a></li><li><a href="heritage.html">锦承</a></li><li><a href="value.html">价值</a></li></ul>
   </div>
-  <div class="footer-bottom"><span>锦承 · 南京云锦非遗数字展馆 — 页面演示</span><span>内容参考：<a href="https://www.ihchina.cn/yunjinzhizao.html" target="_blank" rel="noopener noreferrer">中国非物质文化遗产网</a></span></div>
+  <div class="footer-bottom"><span>锦承 · 南京云锦数字博物馆 — 页面演示</span><span>内容参考：<a href="https://www.ihchina.cn/yunjinzhizao.html" target="_blank" rel="noopener noreferrer">中国非物质文化遗产网</a></span></div>
 </footer>
 
 <script src="assets/js/guide.js"></script>
 <script>
 (function(){
+  var preloader=document.getElementById('sitePreloader');
+  if(preloader){
+    var dismissed=false;
+    var dismissPreloader=function(){
+      if(dismissed)return;
+      dismissed=true;
+      preloader.classList.add('is-leaving');
+      setTimeout(function(){
+        document.documentElement.classList.remove('has-preloader');
+        if(preloader.parentNode)preloader.parentNode.removeChild(preloader);
+      },440);
+    };
+    preloader.addEventListener('click',dismissPreloader);
+    document.addEventListener('keydown',function onEsc(e){
+      if(e.key==='Escape'){dismissPreloader();document.removeEventListener('keydown',onEsc)}
+    });
+    if(document.readyState==='complete'){setTimeout(dismissPreloader,720)}
+    else{
+      window.addEventListener('load',function(){setTimeout(dismissPreloader,520)},{once:true});
+      setTimeout(dismissPreloader,1350);
+    }
+  }
   document.addEventListener('error',function(event){
     var image=event.target;
     if(!(image instanceof HTMLImageElement)||image.dataset.fallbackApplied)return;

@@ -1,1 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#0f1115"/><rect x="5" y="5" width="54" height="54" rx="6" fill="none" stroke="#c5a667" stroke-width="2"/><text x="32" y="44" text-anchor="middle" font-size="40" font-family="Noto Serif SC, Songti SC, serif" font-weight="600" fill="#c5a667">锦</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="jc-gold-fav" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B68948"/>
+      <stop offset="50%" stop-color="#E3C794"/>
+      <stop offset="100%" stop-color="#C49A5B"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="#141416"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="10" stroke="#C69C5E" stroke-opacity="0.38" stroke-width="1.2"/>
+  <g transform="translate(4, 3.5) scale(0.28)">
+    <!-- 织机“承”字主体骨架（暖白反白，适配深色标签页印章底） -->
+    <path d="M52 34 H148 L145 39 H55 Z" fill="#F7F5F0"/>
+    <path d="M44 33 C64 46, 68 62, 65 82 C60 116, 44 156, 22 186 C32 182, 42 170, 50 154 C62 128, 70 100, 72 80 C74 60, 68 44, 54 34 Z" fill="#F7F5F0"/>
+    <path d="M156 33 C136 46, 132 62, 135 82 C140 116, 156 156, 178 186 C168 182, 158 170, 150 154 C138 128, 130 100, 128 80 C126 60, 132 44, 146 34 Z" fill="#F7F5F0"/>
+    <path d="M97 21 C97 19, 103 19, 103 21 V158 L110 169 L100 184 L90 169 L97 158 Z M100 164 L95.5 169 L100 174 L104.5 169 Z" fill="#F7F5F0" fill-rule="evenodd"/>
+    <path d="M97 48 L74 68 H133 V73 H68 L97 44 Z" fill="#F7F5F0"/>
+    <rect x="58" y="114" width="84" height="5" fill="#F7F5F0"/>
+    <!-- 小尺寸优化的香槟流金主丝带（适当加粗以确保 16px/32px 清晰辨识） -->
+    <g stroke="url(#jc-gold-fav)" stroke-linecap="round">
+      <path d="M44 168 C74 142, 62 126, 54 114 C44 98, 66 86, 102 78 C132 71, 144 46, 168 16" stroke-width="5.2"/>
+      <path d="M51 161 C81 135, 69 119, 61 107 C51 91, 73 79, 109 71 C137 64, 149 41, 164 20" stroke-width="3.4"/>
+      <path d="M55 116 C72 132, 114 116, 154 120 C172 122, 182 132, 185 144" stroke-width="4.4"/>
+      <path d="M59 110 C76 126, 118 110, 156 114 C170 116, 178 124, 181 134" stroke-width="3.0"/>
+    </g>
+  </g>
+</svg>

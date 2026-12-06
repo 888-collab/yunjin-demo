@@ -125,7 +125,8 @@
     var save=document.getElementById('keepsakeSave');
     var status=document.getElementById('keepsakeStatus');
     var canvas=document.getElementById('bookplateCanvas');
-    var storageKey='jinheng-yunjin-keepsake-v1';
+    var storageKey='jincheng-yunjin-keepsake-v1';
+    var legacyStorageKey='jinheng-yunjin-keepsake-v1';
     var storageAvailable=true;
 
     function setStatus(text){status.textContent=text}
@@ -138,7 +139,7 @@
       else setStatus('已清空本机保存的寄语。');
     }
 
-    try{message.value=localStorage.getItem(storageKey)||''}
+    try{message.value=localStorage.getItem(storageKey)||localStorage.getItem(legacyStorageKey)||''}
     catch(error){storageAvailable=false}
     updateCounter();
     if(!storageAvailable)setStatus('当前浏览器无法持久保存，寄语仍可用于生成图片。');
@@ -178,22 +179,72 @@
     function drawSeal(ctx,x,y,radius){
       ctx.save();
       ctx.translate(x,y);
-      ctx.strokeStyle='#b94b3d';
-      ctx.fillStyle='#b94b3d';
-      ctx.lineWidth=4;
-      ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);ctx.stroke();
-      ctx.lineWidth=1.5;
-      ctx.beginPath();ctx.arc(0,0,radius-12,0,Math.PI*2);ctx.stroke();
-      for(var i=0;i<8;i++){
-        var angle=i*Math.PI/4;
-        ctx.beginPath();
-        ctx.moveTo(Math.cos(angle)*(radius-25),Math.sin(angle)*(radius-25));
-        ctx.lineTo(Math.cos(angle)*(radius-17),Math.sin(angle)*(radius-17));
-        ctx.stroke();
+      var box=radius*2;
+      // 美术馆方形双框印章（深玄黑底衬以暖白反白与香槟流金）
+      ctx.fillStyle='#141416';
+      ctx.fillRect(-radius,-radius,box,box);
+      ctx.strokeStyle='rgba(198,156,94,0.85)';
+      ctx.lineWidth=2.5;
+      ctx.strokeRect(-radius,-radius,box,box);
+      ctx.strokeStyle='rgba(247,245,240,0.22)';
+      ctx.lineWidth=1;
+      ctx.strokeRect(-radius+10,-radius+10,box-20,box-20);
+
+      // 1:1 还原新版定稿 200x200 织机“承”字矢量徽标
+      var scale=(radius*1.28)/172;
+      ctx.save();
+      ctx.translate(0,-radius*0.12);
+      ctx.scale(scale,scale);
+      ctx.translate(-100,-102);
+
+      // 主体骨架（暗色背景区域反白为暖白 #F7F5F0）
+      ctx.fillStyle='#F7F5F0';
+      if(typeof Path2D==='function'){
+        ctx.fill(new Path2D('M52 34 H148 L145 39 H55 Z'));
+        ctx.fill(new Path2D('M44 33 C64 46, 68 62, 65 82 C60 116, 44 156, 22 186 C32 182, 42 170, 50 154 C62 128, 70 100, 72 80 C74 60, 68 44, 54 34 Z'));
+        ctx.fill(new Path2D('M156 33 C136 46, 132 62, 135 82 C140 116, 156 156, 178 186 C168 182, 158 170, 150 154 C138 128, 130 100, 128 80 C126 60, 132 44, 146 34 Z'));
+        ctx.fill(new Path2D('M97 21 C97 19, 103 19, 103 21 V158 L110 169 L100 184 L90 169 L97 158 Z M100 164 L95.5 169 L100 174 L104.5 169 Z'),'evenodd');
+        ctx.fill(new Path2D('M97 48 L74 68 H133 V73 H68 L97 44 Z'));
+        ctx.fillRect(58,114,84,5);
+
+        // 香槟流金色渐变（#B68948 -> #E3C794 -> #C49A5B）
+        var goldGrad=ctx.createLinearGradient(30,175,180,18);
+        goldGrad.addColorStop(0,'#B68948');
+        goldGrad.addColorStop(0.5,'#E3C794');
+        goldGrad.addColorStop(1,'#C49A5B');
+        ctx.strokeStyle=goldGrad;
+        ctx.lineCap='round';
+
+        ctx.lineWidth=1.9;ctx.stroke(new Path2D('M44 168 C74 142, 62 126, 54 114 C44 98, 66 86, 102 78 C132 71, 144 46, 168 16'));
+        ctx.lineWidth=1.5;ctx.stroke(new Path2D('M47 165 C77 139, 65 123, 57 111 C47 95, 69 83, 105 75 C134 68, 146 44, 166 18'));
+        ctx.lineWidth=1.3;ctx.stroke(new Path2D('M50 162 C80 136, 68 120, 60 108 C50 92, 72 80, 108 72 C136 65, 148 42, 164 20'));
+        ctx.lineWidth=1.1;ctx.stroke(new Path2D('M53 159 C83 133, 71 117, 63 105 C53 89, 75 77, 111 69 C138 62, 150 40, 162 22'));
+
+        ctx.lineWidth=1.7;ctx.stroke(new Path2D('M55 116 C72 132, 114 116, 154 120 C172 122, 182 132, 185 144'));
+        ctx.lineWidth=1.3;ctx.stroke(new Path2D('M57 113 C74 129, 116 113, 155 117 C171 119, 180 128, 183 139'));
+        ctx.lineWidth=1.1;ctx.stroke(new Path2D('M59 110 C76 126, 118 110, 156 114 C170 116, 178 124, 181 134'));
       }
-      ctx.font='600 '+Math.round(radius*.9)+'px "Noto Serif SC", "Songti SC", serif';
+      ctx.restore();
+
+      // 印章底款：锦 ✦ 承
+      var fontSize=Math.max(14,Math.round(radius*0.18));
+      var baseY=radius*0.74;
+      ctx.fillStyle='#F7F5F0';
+      ctx.font='700 '+fontSize+'px "Noto Serif SC", "Songti SC", serif';
       ctx.textAlign='center';ctx.textBaseline='middle';
-      ctx.fillText('锦',0,2);
+      ctx.fillText('锦',-fontSize*0.92,baseY);
+      ctx.fillText('承',fontSize*0.92,baseY);
+
+      // 四芒菱花星点
+      var r=fontSize*0.26;
+      ctx.fillStyle='#C69C5E';
+      ctx.beginPath();
+      ctx.moveTo(0,baseY-r);
+      ctx.quadraticCurveTo(r*0.25,baseY-r*0.25,r,baseY);
+      ctx.quadraticCurveTo(r*0.25,baseY+r*0.25,0,baseY+r);
+      ctx.quadraticCurveTo(-r*0.25,baseY+r*0.25,-r,baseY);
+      ctx.quadraticCurveTo(-r*0.25,baseY-r*0.25,0,baseY-r);
+      ctx.fill();
       ctx.restore();
     }
 
@@ -214,9 +265,9 @@
       ctx.fillStyle='#0b0d11';ctx.fillRect(0,0,1200,1600);
       ctx.strokeStyle='rgba(197,166,103,.32)';ctx.lineWidth=2;ctx.setLineDash([10,10]);
       ctx.strokeRect(58,58,1084,1484);ctx.setLineDash([]);
-      drawSeal(ctx,600,680,108);
-      ctx.textAlign='center';ctx.fillStyle='#c5a667';ctx.font='400 26px Cinzel, Georgia, serif';
-      ctx.fillText('JINCHENG · DIGITAL COLLECTION',600,860);
+      drawSeal(ctx,600,670,108);
+      ctx.textAlign='center';ctx.fillStyle='#C69C5E';ctx.font='500 26px "Cormorant Garamond", Cinzel, Georgia, serif';
+      ctx.fillText('JIN CHENG · YUNJIN MUSEUM',600,855);
       ctx.fillStyle='#f2ead8';ctx.font='500 42px "Noto Serif SC", "Songti SC", serif';
       ctx.fillText('输入观展寄语 · 生成专属藏书票',600,930);
     }
@@ -245,10 +296,10 @@
       ctx.strokeStyle='#c5a667';ctx.lineWidth=2;ctx.strokeRect(58,58,1084,1484);
       ctx.strokeStyle='rgba(197,166,103,.45)';ctx.lineWidth=1;ctx.strokeRect(78,78,1044,1444);
       drawCorner(ctx,58,58,1,1);drawCorner(ctx,1142,58,-1,1);drawCorner(ctx,58,1542,1,-1);drawCorner(ctx,1142,1542,-1,-1);
-      drawSeal(ctx,1010,205,92);
+      drawSeal(ctx,1004,210,88);
 
       ctx.textAlign='left';ctx.textBaseline='alphabetic';
-      ctx.fillStyle='#c5a667';ctx.font='400 26px Cinzel, Georgia, serif';ctx.fillText('JINCHENG · DIGITAL COLLECTION',150,185);
+      ctx.fillStyle='#C69C5E';ctx.font='500 26px "Cormorant Garamond", Cinzel, Georgia, serif';ctx.fillText('JIN CHENG · YUNJIN MUSEUM',150,185);
       ctx.fillStyle='#f2ead8';ctx.font='600 74px "Noto Serif SC", "Songti SC", serif';ctx.fillText('云锦数字藏书票',150,300);
       ctx.fillStyle='#a8a294';ctx.font='400 27px "Noto Serif SC", "Songti SC", serif';ctx.fillText('南京云锦数字博物馆 · 观众观展印记',152,355);
       ctx.strokeStyle='rgba(197,166,103,.45)';ctx.beginPath();ctx.moveTo(150,410);ctx.lineTo(1050,410);ctx.stroke();
@@ -262,7 +313,7 @@
       ctx.fillStyle='#c5a667';ctx.font='400 25px Cinzel, Georgia, serif';ctx.fillText('DATE',150,1200);
       ctx.fillStyle='#f2ead8';ctx.font='400 34px Cinzel, Georgia, serif';ctx.fillText(dates.display,150,1250);
       ctx.fillStyle='#c5a667';ctx.font='400 25px Cinzel, Georgia, serif';ctx.fillText('MOTIF SEAL',510,1200);
-      ctx.fillStyle='#f2ead8';ctx.font='400 34px "Noto Serif SC", "Songti SC", serif';ctx.fillText('如意云纹 · 数字印记',510,1250);
+      ctx.fillStyle='#f2ead8';ctx.font='400 34px "Noto Serif SC", "Songti SC", serif';ctx.fillText('锦承织机 · 数字印记',510,1250);
       ctx.fillStyle='#c5a667';ctx.font='400 25px Cinzel, Georgia, serif';ctx.fillText('EDITION',885,1200);
       ctx.fillStyle='#f2ead8';ctx.font='400 34px Cinzel, Georgia, serif';ctx.fillText('NO. '+dates.file.slice(2),885,1250);
 

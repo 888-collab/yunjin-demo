@@ -2,6 +2,29 @@
   'use strict';
   document.documentElement.classList.replace('no-js','js');
 
+  var preloader=document.getElementById('sitePreloader');
+  if(preloader){
+    var dismissed=false;
+    var dismissPreloader=function(){
+      if(dismissed)return;
+      dismissed=true;
+      preloader.classList.add('is-leaving');
+      setTimeout(function(){
+        document.documentElement.classList.remove('has-preloader');
+        if(preloader.parentNode)preloader.parentNode.removeChild(preloader);
+      },440);
+    };
+    preloader.addEventListener('click',dismissPreloader);
+    document.addEventListener('keydown',function onEsc(e){
+      if(e.key==='Escape'){dismissPreloader();document.removeEventListener('keydown',onEsc)}
+    });
+    if(document.readyState==='complete'){setTimeout(dismissPreloader,720)}
+    else{
+      window.addEventListener('load',function(){setTimeout(dismissPreloader,520)},{once:true});
+      setTimeout(dismissPreloader,1350);
+    }
+  }
+
   document.addEventListener('error',function(event){
     var image=event.target;
     if(!(image instanceof HTMLImageElement)||image.dataset.fallbackApplied)return;

@@ -26,10 +26,26 @@ button,a{-webkit-tap-highlight-color:transparent}
 .container{width:min(var(--content),88vw);margin-inline:auto}
 .navbar{position:fixed;inset:0 0 auto;z-index:1000;padding:1.15rem 4vw;display:flex;justify-content:space-between;align-items:center;border-bottom:var(--line);background:hsl(var(--bg)/.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:padding .45s var(--ease),background .45s}
 .navbar.scrolled{padding:.75rem 4vw;background:hsl(var(--bg)/.96);border-bottom:var(--gold-line)}
-.brand{display:flex;align-items:center;gap:.68rem;flex:none}
-.brand-seal{width:32px;height:32px;display:block;flex:none}
-.brand-title{font-family:var(--serif);font-size:1.35rem;font-weight:700;letter-spacing:.12em;line-height:1.25}
-.brand-sub{font-family:var(--en);font-size:.58rem;letter-spacing:.25em;color:hsl(var(--gold));display:block;margin-top:2px}
+.brand{display:inline-flex;align-items:center;gap:.68rem;flex:none;color:#4A1C13;--jc-wood-start:#63291D;--jc-wood-mid:#4A1C13;--jc-wood-end:#331009;--jc-ink:#4A1C13;--jc-sub-ink:#6E473B;transition:opacity 180ms ease-out}
+.brand:hover{opacity:.9}
+.navbar .brand,.footer .brand,.site-preloader .brand{color:#F7F5F0;--jc-wood-start:#FFFFFF;--jc-wood-mid:#F7F5F0;--jc-wood-end:#E6DFD2;--jc-ink:#F7F5F0;--jc-sub-ink:rgba(247,245,240,.72)}
+.jincheng-logo-horizontal{display:block;width:auto;height:44px;flex:none}
+.footer .jincheng-logo-horizontal{height:52px}
+.site-preloader{position:fixed;inset:0;z-index:3000;display:none;place-items:center;padding:2rem;background:radial-gradient(circle at 50% 44%,rgba(198,156,94,.11),transparent 54%),#141416;color:#F7F5F0;cursor:pointer;transition:opacity 420ms var(--ease),visibility 420ms var(--ease)}
+html.has-preloader .site-preloader{display:grid}
+.site-preloader.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.preloader-inner{display:flex;flex-direction:column;align-items:center;gap:1.15rem;text-align:center}
+.preloader-mark{width:112px;height:112px}
+.preloader-weft{stroke-dasharray:260;stroke-dashoffset:260;animation:preloaderWeave 900ms var(--ease) 100ms forwards}
+.preloader-text{display:flex;flex-direction:column;align-items:center;gap:.45rem}
+.preloader-title-row{display:inline-flex;align-items:center;gap:.85rem;font-family:var(--serif);font-size:1.75rem;font-weight:700;color:#F7F5F0}
+.preloader-en-row{display:inline-flex;align-items:center;gap:.65rem;font-family:'Cormorant Garamond',Georgia,serif;font-size:.72rem;font-weight:600;letter-spacing:.26em;color:#F7F5F0;padding-left:.26em}
+.preloader-en-row i{display:block;width:22px;height:1px;background:#C69C5E}
+.preloader-sub{font-family:var(--serif);font-size:.72rem;letter-spacing:.28em;padding-left:.28em;color:rgba(247,245,240,.72)}
+.preloader-rule{width:140px;height:1px;background:rgba(247,245,240,.14);overflow:hidden;position:relative;margin-top:.2rem}
+.preloader-rule::after{content:"";position:absolute;inset:0 auto 0 0;width:100%;background:linear-gradient(90deg,#B68948,#E3C794,#C49A5B);transform:scaleX(0);transform-origin:left;animation:preloaderProgress 900ms var(--ease) forwards}
+@keyframes preloaderWeave{to{stroke-dashoffset:0}}
+@keyframes preloaderProgress{to{transform:scaleX(1)}}
 .nav-links{display:flex;gap:clamp(1.4rem,2.4vw,2.8rem);list-style:none}
 .nav-links a{font-size:.86rem;letter-spacing:.15em;color:hsl(var(--ink-dim));position:relative;padding:.45rem 0;transition:opacity 140ms ease-out,color 140ms ease-out}
 .nav-links a:hover,.nav-links a.active{color:hsl(var(--ink))}
@@ -138,7 +154,7 @@ button:disabled,button[aria-disabled="true"]{scale:1}
   .section-heading{gap:1.5rem}.page-turn{grid-template-columns:1fr}.page-turn a+a{border-left:0;border-top:var(--gold-line);text-align:left}.page-turn a+a .arrow{order:-1}
 }
 @media(max-width:600px){
-  :root{--section-space:5rem}.container{width:90vw}.brand-sub{font-size:.5rem}.brand-title{font-size:1.15rem}.brand-seal{width:28px;height:28px}.menu-toggle{width:44px;height:44px}
+  :root{--section-space:5rem}.container{width:90vw}.jincheng-logo-horizontal{height:40px}.footer .jincheng-logo-horizontal{height:44px}.menu-toggle{width:44px;height:44px}
   .page-main{padding-top:68px}.breadcrumb .container{min-height:48px;font-size:.64rem;gap:.45rem;overflow-x:auto;white-space:nowrap}
   .section-title{font-size:2rem}.section-intro{font-size:.85rem}.section-heading{grid-template-columns:1fr}.chapter-no{display:none}
   .btn-gold,.btn-outline{padding:.8rem 1.15rem;font-size:.75rem}.curator-note{grid-template-columns:34px 1fr;gap:1rem}.curator-note .seal{width:34px;height:34px}.curator-note p{font-size:.95rem}
@@ -150,6 +166,7 @@ button:disabled,button[aria-disabled="true"]{scale:1}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:opacity 150ms ease-out}.jinbao-dialog[open]{animation:none}.gilt-light,.gilt-glint{opacity:0!important}
+  .site-preloader,.preloader-weft,.preloader-rule::after{animation:none!important;transition:opacity 150ms ease-out!important}
   button:not(:disabled):active,.btn-gold:active,.btn-outline:active,.btn-guide:active{scale:1}
   .theme-image img,.pattern-figure img,.page-turn .arrow,.jinbao-dock,.jinbao-dock .dock-label{transform:none!important;transition:opacity 150ms ease-out,background-color 150ms ease-out}
 }
