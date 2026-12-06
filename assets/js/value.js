@@ -128,6 +128,15 @@
     var storageKey='jincheng-yunjin-keepsake-v1';
     var legacyStorageKey='jinheng-yunjin-keepsake-v1';
     var storageAvailable=true;
+    var sealImage=new Image();
+    var sealLoaded=false;
+    var hasGenerated=false;
+    sealImage.onload=function(){
+      sealLoaded=true;
+      if(hasGenerated)drawBookplate();
+      else drawEmptyPreview();
+    };
+    sealImage.src='assets/logo-jincheng.png';
 
     function setStatus(text){status.textContent=text}
     function updateCounter(){counter.textContent=message.value.length+' / 120'}
@@ -176,11 +185,38 @@
       return lines;
     }
 
-    function drawSeal(ctx,x,y,radius){
+    function drawSeal(ctx,x,y,radius,forceVector){
       ctx.save();
       ctx.translate(x,y);
       var box=radius*2;
-      // 美术馆方形双框印章（深玄黑底衬以暖白反白与香槟流金）
+      if(!forceVector&&sealLoaded&&sealImage.naturalWidth>0){
+        var pad=radius*0.16;
+        var cardW=box*0.92;
+        var cardH=box*1.12;
+        var plaque=ctx.createRadialGradient(0,-cardH*0.08,10,0,0,cardH*0.7);
+        plaque.addColorStop(0,'#FFFDF9');
+        plaque.addColorStop(1,'#F6F2E9');
+        ctx.fillStyle=plaque;
+        ctx.fillRect(-cardW/2,-cardH/2,cardW,cardH);
+        ctx.strokeStyle='rgba(198,156,94,0.85)';
+        ctx.lineWidth=2.5;
+        ctx.strokeRect(-cardW/2,-cardH/2,cardW,cardH);
+        ctx.strokeStyle='rgba(74,28,19,0.16)';
+        ctx.lineWidth=1;
+        ctx.strokeRect(-cardW/2+8,-cardH/2+8,cardW-16,cardH-16);
+        var availW=cardW-pad*2;
+        var availH=cardH-pad*2;
+        var ratio=Math.min(availW/sealImage.naturalWidth,availH/sealImage.naturalHeight);
+        var drawW=sealImage.naturalWidth*ratio;
+        var drawH=sealImage.naturalHeight*ratio;
+        ctx.save();
+        ctx.globalCompositeOperation='multiply';
+        ctx.drawImage(sealImage,-drawW/2,-drawH/2,drawW,drawH);
+        ctx.restore();
+        ctx.restore();
+        return;
+      }
+      // 美术馆方形双框印章（矢量降级：深玄黑底衬以暖白反白与香槟流金）
       ctx.fillStyle='#141416';
       ctx.fillRect(-radius,-radius,box,box);
       ctx.strokeStyle='rgba(198,156,94,0.85)';
@@ -265,20 +301,20 @@
       ctx.fillStyle='#0b0d11';ctx.fillRect(0,0,1200,1600);
       ctx.strokeStyle='rgba(197,166,103,.32)';ctx.lineWidth=2;ctx.setLineDash([10,10]);
       ctx.strokeRect(58,58,1084,1484);ctx.setLineDash([]);
-      drawSeal(ctx,600,670,108);
-      ctx.textAlign='center';ctx.fillStyle='#C69C5E';ctx.font='500 26px "Cormorant Garamond", Cinzel, Georgia, serif';
-      ctx.fillText('JIN CHENG · YUNJIN MUSEUM',600,855);
+      drawSeal(ctx,600,660,118,false);
+      ctx.textAlign='center';ctx.fillStyle='#C69C5E';ctx.font='500 24px "Cormorant Garamond", Cinzel, Georgia, serif';
+      ctx.fillText('JIN CHENG · 南京云锦数字博物馆',600,860);
       ctx.fillStyle='#f2ead8';ctx.font='500 42px "Noto Serif SC", "Songti SC", serif';
-      ctx.fillText('输入观展寄语 · 生成专属藏书票',600,930);
+      ctx.fillText('输入观展寄语 · 生成专属藏书票',600,935);
     }
     drawEmptyPreview();
 
-    function drawBookplate(){
+    function drawBookplate(forceVector){
       var text=message.value.trim();
-      if(!text){setStatus('请先写下一句观展寄语，再生成藏书票。');message.focus();return}
-      if(!canvas.getContext){setStatus('当前浏览器不支持图片生成，请更换现代浏览器后重试。');return}
+      if(!text){setStatus('请先写下一句观展寄语，再生成藏书票。');message.focus();return false}
+      if(!canvas.getContext){setStatus('当前浏览器不支持图片生成，请更换现代浏览器后重试。');return false}
       var ctx=canvas.getContext('2d');
-      if(!ctx){setStatus('当前浏览器无法创建画布，请更换现代浏览器后重试。');return}
+      if(!ctx){setStatus('当前浏览器无法创建画布，请更换现代浏览器后重试。');return false}
       var dates=dateParts();
       canvas.width=1200;canvas.height=1600;
       var layout=null,sizes=[43,40,37,34,31,28,25,23];
@@ -288,7 +324,7 @@
         var wrapped=wrapText(ctx,text,840);
         if(wrapped.length*lineHeight<=520){layout={lines:wrapped,lineHeight:lineHeight,fontSize:fontSize};break}
       }
-      if(!layout){save.disabled=true;setStatus('寄语换行较多，请合并为约 7 行后再生成。');return}
+      if(!layout){save.disabled=true;setStatus('寄语换行较多，请合并为约 7 行后再生成。');return false}
       ctx.fillStyle='#0b0d11';ctx.fillRect(0,0,1200,1600);
       var glow=ctx.createRadialGradient(920,210,20,920,210,520);
       glow.addColorStop(0,'rgba(197,166,103,.16)');glow.addColorStop(1,'rgba(197,166,103,0)');
@@ -296,10 +332,10 @@
       ctx.strokeStyle='#c5a667';ctx.lineWidth=2;ctx.strokeRect(58,58,1084,1484);
       ctx.strokeStyle='rgba(197,166,103,.45)';ctx.lineWidth=1;ctx.strokeRect(78,78,1044,1444);
       drawCorner(ctx,58,58,1,1);drawCorner(ctx,1142,58,-1,1);drawCorner(ctx,58,1542,1,-1);drawCorner(ctx,1142,1542,-1,-1);
-      drawSeal(ctx,1004,210,88);
+      drawSeal(ctx,994,218,86,Boolean(forceVector));
 
       ctx.textAlign='left';ctx.textBaseline='alphabetic';
-      ctx.fillStyle='#C69C5E';ctx.font='500 26px "Cormorant Garamond", Cinzel, Georgia, serif';ctx.fillText('JIN CHENG · YUNJIN MUSEUM',150,185);
+      ctx.fillStyle='#C69C5E';ctx.font='500 24px "Cormorant Garamond", Cinzel, Georgia, serif';ctx.fillText('JIN CHENG · 南京云锦数字博物馆',150,185);
       ctx.fillStyle='#f2ead8';ctx.font='600 74px "Noto Serif SC", "Songti SC", serif';ctx.fillText('云锦数字藏书票',150,300);
       ctx.fillStyle='#a8a294';ctx.font='400 27px "Noto Serif SC", "Songti SC", serif';ctx.fillText('南京云锦数字博物馆 · 观众观展印记',152,355);
       ctx.strokeStyle='rgba(197,166,103,.45)';ctx.beginPath();ctx.moveTo(150,410);ctx.lineTo(1050,410);ctx.stroke();
@@ -313,15 +349,17 @@
       ctx.fillStyle='#c5a667';ctx.font='400 25px Cinzel, Georgia, serif';ctx.fillText('DATE',150,1200);
       ctx.fillStyle='#f2ead8';ctx.font='400 34px Cinzel, Georgia, serif';ctx.fillText(dates.display,150,1250);
       ctx.fillStyle='#c5a667';ctx.font='400 25px Cinzel, Georgia, serif';ctx.fillText('MOTIF SEAL',510,1200);
-      ctx.fillStyle='#f2ead8';ctx.font='400 34px "Noto Serif SC", "Songti SC", serif';ctx.fillText('锦承织机 · 数字印记',510,1250);
+      ctx.fillStyle='#f2ead8';ctx.font='400 34px "Noto Serif SC", "Songti SC", serif';ctx.fillText('锦承 · 数字馆徽',510,1250);
       ctx.fillStyle='#c5a667';ctx.font='400 25px Cinzel, Georgia, serif';ctx.fillText('EDITION',885,1200);
       ctx.fillStyle='#f2ead8';ctx.font='400 34px Cinzel, Georgia, serif';ctx.fillText('NO. '+dates.file.slice(2),885,1250);
 
       ctx.fillStyle='#a8a294';ctx.font='400 24px "Noto Serif SC", "Songti SC", serif';ctx.fillText('寸锦寸金，经纬传薪。',150,1420);
       ctx.textAlign='right';ctx.font='400 20px Cinzel, Georgia, serif';ctx.fillText('KEEP THE THREAD, KEEP THE MEMORY.',1050,1420);
       canvas.setAttribute('aria-label','云锦数字藏书票，日期 '+dates.iso+'，寄语：'+text);
+      hasGenerated=true;
       save.disabled=false;
       setStatus('藏书票已生成，可点击“保存图片”下载到本机。');
+      return true;
     }
 
     function downloadBookplate(){
@@ -333,15 +371,24 @@
         document.body.appendChild(link);link.click();link.remove();
         setStatus('图片已开始下载。');
       }
-      if(canvas.toBlob){
-        canvas.toBlob(function(blob){
-          if(!blob){triggerDownload(canvas.toDataURL('image/png'));return}
-          var url=URL.createObjectURL(blob);
-          triggerDownload(url);
-          setTimeout(function(){URL.revokeObjectURL(url)},1000);
-        },'image/png');
-      }else{
-        triggerDownload(canvas.toDataURL('image/png'));
+      function exportCanvas(){
+        if(canvas.toBlob){
+          canvas.toBlob(function(blob){
+            if(!blob){triggerDownload(canvas.toDataURL('image/png'));return}
+            var url=URL.createObjectURL(blob);
+            triggerDownload(url);
+            setTimeout(function(){URL.revokeObjectURL(url)},1000);
+          },'image/png');
+        }else{
+          triggerDownload(canvas.toDataURL('image/png'));
+        }
+      }
+      try{
+        exportCanvas();
+      }catch(error){
+        drawBookplate(true);
+        exportCanvas();
+        drawBookplate(false);
       }
     }
   }
