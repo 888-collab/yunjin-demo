@@ -190,29 +190,12 @@
       ctx.translate(x,y);
       var box=radius*2;
       if(!forceVector&&sealLoaded&&sealImage.naturalWidth>0){
-        var pad=radius*0.16;
-        var cardW=box*0.92;
-        var cardH=box*1.12;
-        var plaque=ctx.createRadialGradient(0,-cardH*0.08,10,0,0,cardH*0.7);
-        plaque.addColorStop(0,'#FFFDF9');
-        plaque.addColorStop(1,'#F6F2E9');
-        ctx.fillStyle=plaque;
-        ctx.fillRect(-cardW/2,-cardH/2,cardW,cardH);
-        ctx.strokeStyle='rgba(198,156,94,0.85)';
-        ctx.lineWidth=2.5;
-        ctx.strokeRect(-cardW/2,-cardH/2,cardW,cardH);
-        ctx.strokeStyle='rgba(74,28,19,0.16)';
-        ctx.lineWidth=1;
-        ctx.strokeRect(-cardW/2+8,-cardH/2+8,cardW-16,cardH-16);
-        var availW=cardW-pad*2;
-        var availH=cardH-pad*2;
-        var ratio=Math.min(availW/sealImage.naturalWidth,availH/sealImage.naturalHeight);
+        var maxW=box*1.02;
+        var maxH=box*1.26;
+        var ratio=Math.min(maxW/sealImage.naturalWidth,maxH/sealImage.naturalHeight);
         var drawW=sealImage.naturalWidth*ratio;
         var drawH=sealImage.naturalHeight*ratio;
-        ctx.save();
-        ctx.globalCompositeOperation='multiply';
         ctx.drawImage(sealImage,-drawW/2,-drawH/2,drawW,drawH);
-        ctx.restore();
         ctx.restore();
         return;
       }
@@ -301,11 +284,9 @@
       ctx.fillStyle='#0b0d11';ctx.fillRect(0,0,1200,1600);
       ctx.strokeStyle='rgba(197,166,103,.32)';ctx.lineWidth=2;ctx.setLineDash([10,10]);
       ctx.strokeRect(58,58,1084,1484);ctx.setLineDash([]);
-      drawSeal(ctx,600,660,118,false);
-      ctx.textAlign='center';ctx.fillStyle='#C69C5E';ctx.font='500 24px "Cormorant Garamond", Cinzel, Georgia, serif';
-      ctx.fillText('JIN CHENG · 南京云锦数字博物馆',600,860);
-      ctx.fillStyle='#f2ead8';ctx.font='500 42px "Noto Serif SC", "Songti SC", serif';
-      ctx.fillText('输入观展寄语 · 生成专属藏书票',600,935);
+      drawSeal(ctx,600,680,126,false);
+      ctx.textAlign='center';ctx.fillStyle='#f2ead8';ctx.font='500 42px "Noto Serif SC", "Songti SC", serif';
+      ctx.fillText('输入观展寄语 · 生成专属藏书票',600,920);
     }
     drawEmptyPreview();
 

@@ -115,7 +115,7 @@
 .keepsake-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.78fr);gap:clamp(2rem,6vw,6rem);align-items:start}
 .keepsake-copy h3{margin:0 0 1rem;font-family:var(--serif);font-size:clamp(1.8rem,3.4vw,3rem);font-weight:600;line-height:1.35}
 .keepsake-copy>p{margin:0 0 1.4rem;color:hsl(var(--ink-dim));line-height:1.95}
-.keepsake-seal-card{display:flex;align-items:center;gap:1.4rem;padding:1.15rem 1.25rem;margin-bottom:1.6rem;border:var(--gold-line);background:hsl(var(--bg-2)/.68)}
+.keepsake-seal-card{display:flex;align-items:center;gap:1.4rem;padding:1.15rem 0;margin-bottom:1.6rem;border-block:var(--gold-line);background:transparent}
 .keepsake-seal-card .brand-plaque--seal{flex:none}
 .keepsake-seal-meta span{display:block;font-family:var(--en);font-size:.62rem;letter-spacing:.16em;color:hsl(var(--gold));margin-bottom:.35rem}
 .keepsake-seal-meta strong{display:block;font-family:var(--serif);font-size:1.05rem;font-weight:600;letter-spacing:.06em;margin-bottom:.4rem}
